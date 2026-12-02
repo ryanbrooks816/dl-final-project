@@ -69,7 +69,7 @@ def camera_projections(camera_archive: Path, indices: Iterable[int]) -> Iterator
             yield P
 
 
-def nearest_selected_views(directions: np.ndarray, eligible, selected) -> tuple[np.ndarray, np.ndarray]:
+def nearest_selected_views(directions: np.ndarray, eligible: np.ndarray, selected: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Return the nearest selected camera and their angle for every eligible camera."""
     eligible = np.asarray(eligible)
     selected = np.asarray(selected)    
@@ -99,13 +99,13 @@ def angular_distances(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return np.degrees(np.arccos(np.clip(cosine, -1, 1)))
 
 
-def camera_coverage(directions: np.ndarray, eligible: np.ndarray, training: np.ndarray) -> pd.DataFrame:
+def camera_coverage(directions: np.ndarray, eligible: np.ndarray, selected: np.ndarray) -> pd.DataFrame:
     """
     Find the nearest selected camera for every eligible camera.
     Return a DataFrame showing the eligible camera, its nearest selected camera, 
     and the angular distance between them in degrees.
     """
-    nearest, angles = nearest_selected_views(directions, eligible, training)
+    nearest, angles = nearest_selected_views(directions, eligible, selected)
 
     return pd.DataFrame({
         "camera": eligible,
