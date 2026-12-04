@@ -1,0 +1,1 @@
+With ten camera views, how much does their placement change the recovered 3D surface when the only input about the object is its outline? This experiment answers that question for the synthetic pig and dog in NaturalTransRecon. It uses the four camera-selection rules and the annotated foreground masks.

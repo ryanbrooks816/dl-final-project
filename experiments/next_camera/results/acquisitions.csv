@@ -1,0 +1,1201 @@
+scene,seed,method,step,previous_ids,selected_id
+pig,0,uniform,1,,9
+pig,0,uniform,2,9,31
+pig,0,uniform,3,9 31,34
+pig,0,uniform,4,9 31 34,43
+pig,0,uniform,5,9 31 34 43,37
+pig,0,uniform,6,9 31 34 43 37,41
+pig,0,uniform,7,9 31 34 43 37 41,0
+pig,0,uniform,8,9 31 34 43 37 41 0,3
+pig,0,uniform,9,9 31 34 43 37 41 0 3,6
+pig,0,uniform,10,9 31 34 43 37 41 0 3 6,39
+pig,0,pose_mlp,1,,9
+pig,0,pose_mlp,2,9,31
+pig,0,pose_mlp,3,9 31,34
+pig,0,pose_mlp,4,9 31 34,43
+pig,0,pose_mlp,5,9 31 34 43,36
+pig,0,pose_mlp,6,9 31 34 43 36,41
+pig,0,pose_mlp,7,9 31 34 43 36 41,38
+pig,0,pose_mlp,8,9 31 34 43 36 41 38,17
+pig,0,pose_mlp,9,9 31 34 43 36 41 38 17,29
+pig,0,pose_mlp,10,9 31 34 43 36 41 38 17 29,33
+pig,0,shape_mlp,1,,9
+pig,0,shape_mlp,2,9,31
+pig,0,shape_mlp,3,9 31,34
+pig,0,shape_mlp,4,9 31 34,43
+pig,0,shape_mlp,5,9 31 34 43,25
+pig,0,shape_mlp,6,9 31 34 43 25,44
+pig,0,shape_mlp,7,9 31 34 43 25 44,14
+pig,0,shape_mlp,8,9 31 34 43 25 44 14,5
+pig,0,shape_mlp,9,9 31 34 43 25 44 14 5,32
+pig,0,shape_mlp,10,9 31 34 43 25 44 14 5 32,2
+pig,1,uniform,1,,15
+pig,1,uniform,2,15,37
+pig,1,uniform,3,15 37,41
+pig,1,uniform,4,15 37 41,34
+pig,1,uniform,5,15 37 41 34,9
+pig,1,uniform,6,15 37 41 34 9,32
+pig,1,uniform,7,15 37 41 34 9 32,43
+pig,1,uniform,8,15 37 41 34 9 32 43,3
+pig,1,uniform,9,15 37 41 34 9 32 43 3,6
+pig,1,uniform,10,15 37 41 34 9 32 43 3 6,13
+pig,1,pose_mlp,1,,15
+pig,1,pose_mlp,2,15,37
+pig,1,pose_mlp,3,15 37,41
+pig,1,pose_mlp,4,15 37 41,34
+pig,1,pose_mlp,5,15 37 41 34,39
+pig,1,pose_mlp,6,15 37 41 34 39,43
+pig,1,pose_mlp,7,15 37 41 34 39 43,32
+pig,1,pose_mlp,8,15 37 41 34 39 43 32,20
+pig,1,pose_mlp,9,15 37 41 34 39 43 32 20,23
+pig,1,pose_mlp,10,15 37 41 34 39 43 32 20 23,25
+pig,1,shape_mlp,1,,15
+pig,1,shape_mlp,2,15,37
+pig,1,shape_mlp,3,15 37,41
+pig,1,shape_mlp,4,15 37 41,33
+pig,1,shape_mlp,5,15 37 41 33,43
+pig,1,shape_mlp,6,15 37 41 33 43,24
+pig,1,shape_mlp,7,15 37 41 33 43 24,21
+pig,1,shape_mlp,8,15 37 41 33 43 24 21,31
+pig,1,shape_mlp,9,15 37 41 33 43 24 21 31,40
+pig,1,shape_mlp,10,15 37 41 33 43 24 21 31 40,44
+pig,2,uniform,1,,41
+pig,2,uniform,2,41,33
+pig,2,uniform,3,41 33,37
+pig,2,uniform,4,41 33 37,30
+pig,2,uniform,5,41 33 37 30,5
+pig,2,uniform,6,41 33 37 30 5,13
+pig,2,uniform,7,41 33 37 30 5 13,9
+pig,2,uniform,8,41 33 37 30 5 13 9,1
+pig,2,uniform,9,41 33 37 30 5 13 9 1,39
+pig,2,uniform,10,41 33 37 30 5 13 9 1 39,43
+pig,2,pose_mlp,1,,41
+pig,2,pose_mlp,2,41,33
+pig,2,pose_mlp,3,41 33,37
+pig,2,pose_mlp,4,41 33 37,30
+pig,2,pose_mlp,5,41 33 37 30,43
+pig,2,pose_mlp,6,41 33 37 30 43,24
+pig,2,pose_mlp,7,41 33 37 30 43 24,20
+pig,2,pose_mlp,8,41 33 37 30 43 24 20,16
+pig,2,pose_mlp,9,41 33 37 30 43 24 20 16,40
+pig,2,pose_mlp,10,41 33 37 30 43 24 20 16 40,44
+pig,2,shape_mlp,1,,41
+pig,2,shape_mlp,2,41,33
+pig,2,shape_mlp,3,41 33,37
+pig,2,shape_mlp,4,41 33 37,44
+pig,2,shape_mlp,5,41 33 37 44,31
+pig,2,shape_mlp,6,41 33 37 44 31,25
+pig,2,shape_mlp,7,41 33 37 44 31 25,20
+pig,2,shape_mlp,8,41 33 37 44 31 25 20,14
+pig,2,shape_mlp,9,41 33 37 44 31 25 20 14,2
+pig,2,shape_mlp,10,41 33 37 44 31 25 20 14 2,24
+pig,3,uniform,1,,38
+pig,3,uniform,2,38,30
+pig,3,uniform,3,38 30,34
+pig,3,uniform,4,38 30 34,41
+pig,3,uniform,5,38 30 34 41,2
+pig,3,uniform,6,38 30 34 41 2,6
+pig,3,uniform,7,38 30 34 41 2 6,13
+pig,3,uniform,8,38 30 34 41 2 6 13,9
+pig,3,uniform,9,38 30 34 41 2 6 13 9,32
+pig,3,uniform,10,38 30 34 41 2 6 13 9 32,36
+pig,3,pose_mlp,1,,38
+pig,3,pose_mlp,2,38,30
+pig,3,pose_mlp,3,38 30,34
+pig,3,pose_mlp,4,38 30 34,41
+pig,3,pose_mlp,5,38 30 34 41,36
+pig,3,pose_mlp,6,38 30 34 41 36,17
+pig,3,pose_mlp,7,38 30 34 41 36 17,28
+pig,3,pose_mlp,8,38 30 34 41 36 17 28,24
+pig,3,pose_mlp,9,38 30 34 41 36 17 28 24,20
+pig,3,pose_mlp,10,38 30 34 41 36 17 28 24 20,40
+pig,3,shape_mlp,1,,38
+pig,3,shape_mlp,2,38,30
+pig,3,shape_mlp,3,38 30,34
+pig,3,shape_mlp,4,38 30 34,41
+pig,3,shape_mlp,5,38 30 34 41,43
+pig,3,shape_mlp,6,38 30 34 41 43,32
+pig,3,shape_mlp,7,38 30 34 41 43 32,20
+pig,3,shape_mlp,8,38 30 34 41 43 32 20,40
+pig,3,shape_mlp,9,38 30 34 41 43 32 20 40,44
+pig,3,shape_mlp,10,38 30 34 41 43 32 20 40 44,21
+pig,4,uniform,1,,32
+pig,4,uniform,2,32,39
+pig,4,uniform,3,32 39,43
+pig,4,uniform,4,32 39 43,36
+pig,4,uniform,5,32 39 43 36,0
+pig,4,uniform,6,32 39 43 36 0,4
+pig,4,uniform,7,32 39 43 36 0 4,11
+pig,4,uniform,8,32 39 43 36 0 4 11,7
+pig,4,uniform,9,32 39 43 36 0 4 11 7,30
+pig,4,uniform,10,32 39 43 36 0 4 11 7 30,34
+pig,4,pose_mlp,1,,32
+pig,4,pose_mlp,2,32,39
+pig,4,pose_mlp,3,32 39,43
+pig,4,pose_mlp,4,32 39 43,36
+pig,4,pose_mlp,5,32 39 43 36,34
+pig,4,pose_mlp,6,32 39 43 36 34,15
+pig,4,pose_mlp,7,32 39 43 36 34 15,26
+pig,4,pose_mlp,8,32 39 43 36 34 15 26,23
+pig,4,pose_mlp,9,32 39 43 36 34 15 26 23,18
+pig,4,pose_mlp,10,32 39 43 36 34 15 26 23 18,37
+pig,4,shape_mlp,1,,32
+pig,4,shape_mlp,2,32,39
+pig,4,shape_mlp,3,32 39,43
+pig,4,shape_mlp,4,32 39 43,34
+pig,4,shape_mlp,5,32 39 43 34,16
+pig,4,shape_mlp,6,32 39 43 34 16,29
+pig,4,shape_mlp,7,32 39 43 34 16 29,21
+pig,4,shape_mlp,8,32 39 43 34 16 29 21,41
+pig,4,shape_mlp,9,32 39 43 34 16 29 21 41,23
+pig,4,shape_mlp,10,32 39 43 34 16 29 21 41 23,30
+pig,5,uniform,1,,8
+pig,5,uniform,2,8,30
+pig,5,uniform,3,8 30,34
+pig,5,uniform,4,8 30 34,42
+pig,5,uniform,5,8 30 34 42,2
+pig,5,uniform,6,8 30 34 42 2,36
+pig,5,uniform,7,8 30 34 42 2 36,40
+pig,5,uniform,8,8 30 34 42 2 36 40,5
+pig,5,uniform,9,8 30 34 42 2 36 40 5,11
+pig,5,uniform,10,8 30 34 42 2 36 40 5 11,14
+pig,5,pose_mlp,1,,8
+pig,5,pose_mlp,2,8,30
+pig,5,pose_mlp,3,8 30,34
+pig,5,pose_mlp,4,8 30 34,41
+pig,5,pose_mlp,5,8 30 34 41,32
+pig,5,pose_mlp,6,8 30 34 41 32,43
+pig,5,pose_mlp,7,8 30 34 41 32 43,36
+pig,5,pose_mlp,8,8 30 34 41 32 43 36,39
+pig,5,pose_mlp,9,8 30 34 41 32 43 36 39,44
+pig,5,pose_mlp,10,8 30 34 41 32 43 36 39 44,31
+pig,5,shape_mlp,1,,8
+pig,5,shape_mlp,2,8,30
+pig,5,shape_mlp,3,8 30,34
+pig,5,shape_mlp,4,8 30 34,41
+pig,5,shape_mlp,5,8 30 34 41,32
+pig,5,shape_mlp,6,8 30 34 41 32,43
+pig,5,shape_mlp,7,8 30 34 41 32 43,25
+pig,5,shape_mlp,8,8 30 34 41 32 43 25,14
+pig,5,shape_mlp,9,8 30 34 41 32 43 25 14,21
+pig,5,shape_mlp,10,8 30 34 41 32 43 25 14 21,2
+pig,6,uniform,1,,40
+pig,6,uniform,2,40,32
+pig,6,uniform,3,40 32,36
+pig,6,uniform,4,40 32 36,43
+pig,6,uniform,5,40 32 36 43,0
+pig,6,uniform,6,40 32 36 43 0,8
+pig,6,uniform,7,40 32 36 43 0 8,4
+pig,6,uniform,8,40 32 36 43 0 8 4,11
+pig,6,uniform,9,40 32 36 43 0 8 4 11,30
+pig,6,uniform,10,40 32 36 43 0 8 4 11 30,34
+pig,6,pose_mlp,1,,40
+pig,6,pose_mlp,2,40,32
+pig,6,pose_mlp,3,40 32,36
+pig,6,pose_mlp,4,40 32 36,43
+pig,6,pose_mlp,5,40 32 36 43,30
+pig,6,pose_mlp,6,40 32 36 43 30,19
+pig,6,pose_mlp,7,40 32 36 43 30 19,23
+pig,6,pose_mlp,8,40 32 36 43 30 19 23,26
+pig,6,pose_mlp,9,40 32 36 43 30 19 23 26,16
+pig,6,pose_mlp,10,40 32 36 43 30 19 23 26 16,42
+pig,6,shape_mlp,1,,40
+pig,6,shape_mlp,2,40,32
+pig,6,shape_mlp,3,40 32,36
+pig,6,shape_mlp,4,40 32 36,44
+pig,6,shape_mlp,5,40 32 36 44,14
+pig,6,shape_mlp,6,40 32 36 44 14,10
+pig,6,shape_mlp,7,40 32 36 44 14 10,34
+pig,6,shape_mlp,8,40 32 36 44 14 10 34,2
+pig,6,shape_mlp,9,40 32 36 44 14 10 34 2,28
+pig,6,shape_mlp,10,40 32 36 44 14 10 34 2 28,38
+pig,7,uniform,1,,33
+pig,7,uniform,2,33,40
+pig,7,uniform,3,33 40,44
+pig,7,uniform,4,33 40 44,36
+pig,7,uniform,5,33 40 44 36,1
+pig,7,uniform,6,33 40 44 36 1,8
+pig,7,uniform,7,33 40 44 36 1 8,42
+pig,7,uniform,8,33 40 44 36 1 8 42,4
+pig,7,uniform,9,33 40 44 36 1 8 42 4,11
+pig,7,uniform,10,33 40 44 36 1 8 42 4 11,31
+pig,7,pose_mlp,1,,33
+pig,7,pose_mlp,2,33,40
+pig,7,pose_mlp,3,33 40,44
+pig,7,pose_mlp,4,33 40 44,36
+pig,7,pose_mlp,5,33 40 44 36,31
+pig,7,pose_mlp,6,33 40 44 36 31,42
+pig,7,pose_mlp,7,33 40 44 36 31 42,23
+pig,7,pose_mlp,8,33 40 44 36 31 42 23,17
+pig,7,pose_mlp,9,33 40 44 36 31 42 23 17,26
+pig,7,pose_mlp,10,33 40 44 36 31 42 23 17 26,20
+pig,7,shape_mlp,1,,33
+pig,7,shape_mlp,2,33,40
+pig,7,shape_mlp,3,33 40,44
+pig,7,shape_mlp,4,33 40 44,20
+pig,7,shape_mlp,5,33 40 44 20,2
+pig,7,shape_mlp,6,33 40 44 20 2,10
+pig,7,shape_mlp,7,33 40 44 20 2 10,14
+pig,7,shape_mlp,8,33 40 44 20 2 10 14,31
+pig,7,shape_mlp,9,33 40 44 20 2 10 14 31,42
+pig,7,shape_mlp,10,33 40 44 20 2 10 14 31 42,38
+pig,8,uniform,1,,31
+pig,8,uniform,2,31,38
+pig,8,uniform,3,31 38,42
+pig,8,uniform,4,31 38 42,34
+pig,8,uniform,5,31 38 42 34,6
+pig,8,uniform,6,31 38 42 34 6,14
+pig,8,uniform,7,31 38 42 34 6 14,10
+pig,8,uniform,8,31 38 42 34 6 14 10,2
+pig,8,uniform,9,31 38 42 34 6 14 10 2,36
+pig,8,uniform,10,31 38 42 34 6 14 10 2 36,40
+pig,8,pose_mlp,1,,31
+pig,8,pose_mlp,2,31,38
+pig,8,pose_mlp,3,31 38,42
+pig,8,pose_mlp,4,31 38 42,34
+pig,8,pose_mlp,5,31 38 42 34,36
+pig,8,pose_mlp,6,31 38 42 34 36,25
+pig,8,pose_mlp,7,31 38 42 34 36 25,29
+pig,8,pose_mlp,8,31 38 42 34 36 25 29,18
+pig,8,pose_mlp,9,31 38 42 34 36 25 29 18,39
+pig,8,pose_mlp,10,31 38 42 34 36 25 29 18 39,20
+pig,8,shape_mlp,1,,31
+pig,8,shape_mlp,2,31,38
+pig,8,shape_mlp,3,31 38,42
+pig,8,shape_mlp,4,31 38 42,34
+pig,8,shape_mlp,5,31 38 42 34,44
+pig,8,shape_mlp,6,31 38 42 34 44,40
+pig,8,shape_mlp,7,31 38 42 34 44 40,28
+pig,8,shape_mlp,8,31 38 42 34 44 40 28,21
+pig,8,shape_mlp,9,31 38 42 34 44 40 28 21,14
+pig,8,shape_mlp,10,31 38 42 34 44 40 28 21 14,32
+pig,9,uniform,1,,10
+pig,9,uniform,2,10,32
+pig,9,uniform,3,10 32,36
+pig,9,uniform,4,10 32 36,44
+pig,9,uniform,5,10 32 36 44,4
+pig,9,uniform,6,10 32 36 44 4,38
+pig,9,uniform,7,10 32 36 44 4 38,42
+pig,9,uniform,8,10 32 36 44 4 38 42,0
+pig,9,uniform,9,10 32 36 44 4 38 42 0,7
+pig,9,uniform,10,10 32 36 44 4 38 42 0 7,34
+pig,9,pose_mlp,1,,10
+pig,9,pose_mlp,2,10,32
+pig,9,pose_mlp,3,10 32,36
+pig,9,pose_mlp,4,10 32 36,43
+pig,9,pose_mlp,5,10 32 36 43,34
+pig,9,pose_mlp,6,10 32 36 43 34,30
+pig,9,pose_mlp,7,10 32 36 43 34 30,38
+pig,9,pose_mlp,8,10 32 36 43 34 30 38,41
+pig,9,pose_mlp,9,10 32 36 43 34 30 38 41,31
+pig,9,pose_mlp,10,10 32 36 43 34 30 38 41 31,33
+pig,9,shape_mlp,1,,10
+pig,9,shape_mlp,2,10,32
+pig,9,shape_mlp,3,10 32,36
+pig,9,shape_mlp,4,10 32 36,44
+pig,9,shape_mlp,5,10 32 36 44,40
+pig,9,shape_mlp,6,10 32 36 44 40,14
+pig,9,shape_mlp,7,10 32 36 44 40 14,34
+pig,9,shape_mlp,8,10 32 36 44 40 14 34,2
+pig,9,shape_mlp,9,10 32 36 44 40 14 34 2,28
+pig,9,shape_mlp,10,10 32 36 44 40 14 34 2 28,38
+dog,0,uniform,1,,25
+dog,0,uniform,2,25,106
+dog,0,uniform,3,25 106,65
+dog,0,uniform,4,25 106 65,93
+dog,0,uniform,5,25 106 65 93,4
+dog,0,uniform,6,25 106 65 93 4,45
+dog,0,uniform,7,25 106 65 93 4 45,73
+dog,0,uniform,8,25 106 65 93 4 45 73,85
+dog,0,uniform,9,25 106 65 93 4 45 73 85,15
+dog,0,uniform,10,25 106 65 93 4 45 73 85 15,35
+dog,0,pose_mlp,1,,25
+dog,0,pose_mlp,2,25,106
+dog,0,pose_mlp,3,25 106,65
+dog,0,pose_mlp,4,25 106 65,97
+dog,0,pose_mlp,5,25 106 65 97,87
+dog,0,pose_mlp,6,25 106 65 97 87,5
+dog,0,pose_mlp,7,25 106 65 97 87 5,73
+dog,0,pose_mlp,8,25 106 65 97 87 5 73,38
+dog,0,pose_mlp,9,25 106 65 97 87 5 73 38,58
+dog,0,pose_mlp,10,25 106 65 97 87 5 73 38 58,81
+dog,0,shape_mlp,1,,25
+dog,0,shape_mlp,2,25,106
+dog,0,shape_mlp,3,25 106,65
+dog,0,shape_mlp,4,25 106 65,94
+dog,0,shape_mlp,5,25 106 65 94,58
+dog,0,shape_mlp,6,25 106 65 94 58,103
+dog,0,shape_mlp,7,25 106 65 94 58 103,83
+dog,0,shape_mlp,8,25 106 65 94 58 103 83,77
+dog,0,shape_mlp,9,25 106 65 94 58 103 83 77,56
+dog,0,shape_mlp,10,25 106 65 94 58 103 83 77 56,105
+dog,1,uniform,1,,43
+dog,1,uniform,2,43,70
+dog,1,uniform,3,43 70,57
+dog,1,uniform,4,43 70 57,83
+dog,1,uniform,5,43 70 57 83,9
+dog,1,uniform,6,43 70 57 83 9,22
+dog,1,uniform,7,43 70 57 83 9 22,91
+dog,1,uniform,8,43 70 57 83 9 22 91,103
+dog,1,uniform,9,43 70 57 83 9 22 91 103,33
+dog,1,uniform,10,43 70 57 83 9 22 91 103 33,53
+dog,1,pose_mlp,1,,43
+dog,1,pose_mlp,2,43,70
+dog,1,pose_mlp,3,43 70,57
+dog,1,pose_mlp,4,43 70 57,79
+dog,1,pose_mlp,5,43 70 57 79,90
+dog,1,pose_mlp,6,43 70 57 79 90,9
+dog,1,pose_mlp,7,43 70 57 79 90 9,103
+dog,1,pose_mlp,8,43 70 57 79 90 9 103,31
+dog,1,pose_mlp,9,43 70 57 79 90 9 103 31,64
+dog,1,pose_mlp,10,43 70 57 79 90 9 103 31 64,96
+dog,1,shape_mlp,1,,43
+dog,1,shape_mlp,2,43,70
+dog,1,shape_mlp,3,43 70,57
+dog,1,shape_mlp,4,43 70 57,104
+dog,1,shape_mlp,5,43 70 57 104,27
+dog,1,shape_mlp,6,43 70 57 104 27,62
+dog,1,shape_mlp,7,43 70 57 104 27 62,78
+dog,1,shape_mlp,8,43 70 57 104 27 62 78,85
+dog,1,shape_mlp,9,43 70 57 104 27 62 78 85,102
+dog,1,shape_mlp,10,43 70 57 104 27 62 78 85 102,59
+dog,2,uniform,1,,98
+dog,2,uniform,2,98,71
+dog,2,uniform,3,98 71,57
+dog,2,uniform,4,98 71 57,84
+dog,2,uniform,5,98 71 57 84,10
+dog,2,uniform,6,98 71 57 84 10,37
+dog,2,uniform,7,98 71 57 84 10 37,23
+dog,2,uniform,8,98 71 57 84 10 37 23,50
+dog,2,uniform,9,98 71 57 84 10 37 23 50,63
+dog,2,uniform,10,98 71 57 84 10 37 23 50 63,78
+dog,2,pose_mlp,1,,98
+dog,2,pose_mlp,2,98,71
+dog,2,pose_mlp,3,98 71,57
+dog,2,pose_mlp,4,98 71 57,33
+dog,2,pose_mlp,5,98 71 57 33,79
+dog,2,pose_mlp,6,98 71 57 33 79,10
+dog,2,pose_mlp,7,98 71 57 33 79 10,51
+dog,2,pose_mlp,8,98 71 57 33 79 10 51,91
+dog,2,pose_mlp,9,98 71 57 33 79 10 51 91,85
+dog,2,pose_mlp,10,98 71 57 33 79 10 51 91 85,105
+dog,2,shape_mlp,1,,98
+dog,2,shape_mlp,2,98,71
+dog,2,shape_mlp,3,98 71,57
+dog,2,shape_mlp,4,98 71 57,31
+dog,2,shape_mlp,5,98 71 57 31,105
+dog,2,shape_mlp,6,98 71 57 31 105,78
+dog,2,shape_mlp,7,98 71 57 31 105 78,84
+dog,2,shape_mlp,8,98 71 57 31 105 78 84,59
+dog,2,shape_mlp,9,98 71 57 31 105 78 84 59,103
+dog,2,shape_mlp,10,98 71 57 31 105 78 84 59 103,20
+dog,3,uniform,1,,41
+dog,3,uniform,2,41,68
+dog,3,uniform,3,41 68,55
+dog,3,uniform,4,41 68 55,81
+dog,3,uniform,5,41 68 55 81,7
+dog,3,uniform,6,41 68 55 81 7,20
+dog,3,uniform,7,41 68 55 81 7 20,101
+dog,3,uniform,8,41 68 55 81 7 20 101,88
+dog,3,uniform,9,41 68 55 81 7 20 101 88,51
+dog,3,uniform,10,41 68 55 81 7 20 101 88 51,30
+dog,3,pose_mlp,1,,41
+dog,3,pose_mlp,2,41,68
+dog,3,pose_mlp,3,41 68,55
+dog,3,pose_mlp,4,41 68 55,77
+dog,3,pose_mlp,5,41 68 55 77,87
+dog,3,pose_mlp,6,41 68 55 77 87,7
+dog,3,pose_mlp,7,41 68 55 77 87 7,101
+dog,3,pose_mlp,8,41 68 55 77 87 7 101,28
+dog,3,pose_mlp,9,41 68 55 77 87 7 101 28,62
+dog,3,pose_mlp,10,41 68 55 77 87 7 101 28 62,93
+dog,3,shape_mlp,1,,41
+dog,3,shape_mlp,2,41,68
+dog,3,shape_mlp,3,41 68,55
+dog,3,shape_mlp,4,41 68 55,104
+dog,3,shape_mlp,5,41 68 55 104,61
+dog,3,shape_mlp,6,41 68 55 104 61,23
+dog,3,shape_mlp,7,41 68 55 104 61 23,85
+dog,3,shape_mlp,8,41 68 55 104 61 23 85,58
+dog,3,shape_mlp,9,41 68 55 104 61 23 85 58,79
+dog,3,shape_mlp,10,41 68 55 104 61 23 85 58 79,102
+dog,4,uniform,1,,80
+dog,4,uniform,2,80,107
+dog,4,uniform,3,80 107,66
+dog,4,uniform,4,80 107 66,93
+dog,4,uniform,5,80 107 66 93,19
+dog,4,uniform,6,80 107 66 93 19,46
+dog,4,uniform,7,80 107 66 93 19 46,5
+dog,4,uniform,8,80 107 66 93 19 46 5,32
+dog,4,uniform,9,80 107 66 93 19 46 5 32,60
+dog,4,uniform,10,80 107 66 93 19 46 5 32 60,72
+dog,4,pose_mlp,1,,80
+dog,4,pose_mlp,2,80,107
+dog,4,pose_mlp,3,80 107,66
+dog,4,pose_mlp,4,80 107 66,42
+dog,4,pose_mlp,5,80 107 66 42,88
+dog,4,pose_mlp,6,80 107 66 42 88,19
+dog,4,pose_mlp,7,80 107 66 42 88 19,6
+dog,4,pose_mlp,8,80 107 66 42 88 19 6,100
+dog,4,pose_mlp,9,80 107 66 42 88 19 6 100,94
+dog,4,pose_mlp,10,80 107 66 42 88 19 6 100 94,60
+dog,4,shape_mlp,1,,80
+dog,4,shape_mlp,2,80,107
+dog,4,shape_mlp,3,80 107,66
+dog,4,shape_mlp,4,80 107 66,35
+dog,4,shape_mlp,5,80 107 66 35,58
+dog,4,shape_mlp,6,80 107 66 35 58,102
+dog,4,shape_mlp,7,80 107 66 35 58 102,104
+dog,4,shape_mlp,8,80 107 66 35 58 102 104,20
+dog,4,shape_mlp,9,80 107 66 35 58 102 104 20,86
+dog,4,shape_mlp,10,80 107 66 35 58 102 104 20 86,56
+dog,5,uniform,1,,23
+dog,5,uniform,2,23,104
+dog,5,uniform,3,23 104,63
+dog,5,uniform,4,23 104 63,91
+dog,5,uniform,5,23 104 63 91,2
+dog,5,uniform,6,23 104 63 91 2,43
+dog,5,uniform,7,23 104 63 91 2 43,71
+dog,5,uniform,8,23 104 63 91 2 43 71,83
+dog,5,uniform,9,23 104 63 91 2 43 71 83,13
+dog,5,uniform,10,23 104 63 91 2 43 71 83 13,33
+dog,5,pose_mlp,1,,23
+dog,5,pose_mlp,2,23,104
+dog,5,pose_mlp,3,23 104,63
+dog,5,pose_mlp,4,23 104 63,95
+dog,5,pose_mlp,5,23 104 63 95,85
+dog,5,pose_mlp,6,23 104 63 95 85,3
+dog,5,pose_mlp,7,23 104 63 95 85 3,71
+dog,5,pose_mlp,8,23 104 63 95 85 3 71,36
+dog,5,pose_mlp,9,23 104 63 95 85 3 71 36,56
+dog,5,pose_mlp,10,23 104 63 95 85 3 71 36 56,79
+dog,5,shape_mlp,1,,23
+dog,5,shape_mlp,2,23,104
+dog,5,shape_mlp,3,23 104,63
+dog,5,shape_mlp,4,23 104 63,33
+dog,5,shape_mlp,5,23 104 63 33,57
+dog,5,shape_mlp,6,23 104 63 33 57,82
+dog,5,shape_mlp,7,23 104 63 33 57 82,77
+dog,5,shape_mlp,8,23 104 63 33 57 82 77,103
+dog,5,shape_mlp,9,23 104 63 33 57 82 77 103,60
+dog,5,shape_mlp,10,23 104 63 33 57 82 77 103 60,105
+dog,6,uniform,1,,99
+dog,6,uniform,2,99,72
+dog,6,uniform,3,99 72,58
+dog,6,uniform,4,99 72 58,85
+dog,6,uniform,5,99 72 58 85,11
+dog,6,uniform,6,99 72 58 85 11,38
+dog,6,uniform,7,99 72 58 85 11 38,24
+dog,6,uniform,8,99 72 58 85 11 38 24,51
+dog,6,uniform,9,99 72 58 85 11 38 24 51,64
+dog,6,uniform,10,99 72 58 85 11 38 24 51 64,79
+dog,6,pose_mlp,1,,99
+dog,6,pose_mlp,2,99,72
+dog,6,pose_mlp,3,99 72,58
+dog,6,pose_mlp,4,99 72 58,34
+dog,6,pose_mlp,5,99 72 58 34,80
+dog,6,pose_mlp,6,99 72 58 34 80,11
+dog,6,pose_mlp,7,99 72 58 34 80 11,52
+dog,6,pose_mlp,8,99 72 58 34 80 11 52,92
+dog,6,pose_mlp,9,99 72 58 34 80 11 52 92,86
+dog,6,pose_mlp,10,99 72 58 34 80 11 52 92 86,106
+dog,6,shape_mlp,1,,99
+dog,6,shape_mlp,2,99,72
+dog,6,shape_mlp,3,99 72,58
+dog,6,shape_mlp,4,99 72 58,31
+dog,6,shape_mlp,5,99 72 58 31,105
+dog,6,shape_mlp,6,99 72 58 31 105,79
+dog,6,shape_mlp,7,99 72 58 31 105 79,56
+dog,6,shape_mlp,8,99 72 58 31 105 79 56,85
+dog,6,shape_mlp,9,99 72 58 31 105 79 56 85,102
+dog,6,shape_mlp,10,99 72 58 31 105 79 56 85 102,60
+dog,7,uniform,1,,104
+dog,7,uniform,2,104,77
+dog,7,uniform,3,104 77,63
+dog,7,uniform,4,104 77 63,90
+dog,7,uniform,5,104 77 63 90,16
+dog,7,uniform,6,104 77 63 90 16,43
+dog,7,uniform,7,104 77 63 90 16 43,2
+dog,7,uniform,8,104 77 63 90 16 43 2,30
+dog,7,uniform,9,104 77 63 90 16 43 2 30,57
+dog,7,uniform,10,104 77 63 90 16 43 2 30 57,69
+dog,7,pose_mlp,1,,104
+dog,7,pose_mlp,2,104,77
+dog,7,pose_mlp,3,104 77,63
+dog,7,pose_mlp,4,104 77 63,39
+dog,7,pose_mlp,5,104 77 63 39,85
+dog,7,pose_mlp,6,104 77 63 39 85,16
+dog,7,pose_mlp,7,104 77 63 39 85 16,3
+dog,7,pose_mlp,8,104 77 63 39 85 16 3,97
+dog,7,pose_mlp,9,104 77 63 39 85 16 3 97,91
+dog,7,pose_mlp,10,104 77 63 39 85 16 3 97 91,57
+dog,7,shape_mlp,1,,104
+dog,7,shape_mlp,2,104,77
+dog,7,shape_mlp,3,104 77,63
+dog,7,shape_mlp,4,104 77 63,35
+dog,7,shape_mlp,5,104 77 63 35,57
+dog,7,shape_mlp,6,104 77 63 35 57,83
+dog,7,shape_mlp,7,104 77 63 35 57 83,16
+dog,7,shape_mlp,8,104 77 63 35 57 83 16,103
+dog,7,shape_mlp,9,104 77 63 35 57 83 16 103,58
+dog,7,shape_mlp,10,104 77 63 35 57 83 16 103 58,106
+dog,8,uniform,1,,84
+dog,8,uniform,2,84,57
+dog,8,uniform,3,84 57,70
+dog,8,uniform,4,84 57 70,97
+dog,8,uniform,5,84 57 70 97,23
+dog,8,uniform,6,84 57 70 97 23,50
+dog,8,uniform,7,84 57 70 97 23 50,9
+dog,8,uniform,8,84 57 70 97 23 50 9,36
+dog,8,uniform,9,84 57 70 97 23 50 9 36,64
+dog,8,uniform,10,84 57 70 97 23 50 9 36 64,76
+dog,8,pose_mlp,1,,84
+dog,8,pose_mlp,2,84,57
+dog,8,pose_mlp,3,84 57,70
+dog,8,pose_mlp,4,84 57 70,46
+dog,8,pose_mlp,5,84 57 70 46,92
+dog,8,pose_mlp,6,84 57 70 46 92,23
+dog,8,pose_mlp,7,84 57 70 46 92 23,10
+dog,8,pose_mlp,8,84 57 70 46 92 23 10,104
+dog,8,pose_mlp,9,84 57 70 46 92 23 10 104,98
+dog,8,pose_mlp,10,84 57 70 46 92 23 10 104 98,64
+dog,8,shape_mlp,1,,84
+dog,8,shape_mlp,2,84,57
+dog,8,shape_mlp,3,84 57,70
+dog,8,shape_mlp,4,84 57 70,104
+dog,8,shape_mlp,5,84 57 70 104,23
+dog,8,shape_mlp,6,84 57 70 104 23,61
+dog,8,shape_mlp,7,84 57 70 104 23 61,77
+dog,8,shape_mlp,8,84 57 70 104 23 61 77,102
+dog,8,shape_mlp,9,84 57 70 104 23 61 77 102,37
+dog,8,shape_mlp,10,84 57 70 104 23 61 77 102 37,106
+dog,9,uniform,1,,30
+dog,9,uniform,2,30,57
+dog,9,uniform,3,30 57,70
+dog,9,uniform,4,30 57 70,98
+dog,9,uniform,5,30 57 70 98,9
+dog,9,uniform,6,30 57 70 98 9,50
+dog,9,uniform,7,30 57 70 98 9 50,78
+dog,9,uniform,8,30 57 70 98 9 50 78,90
+dog,9,uniform,9,30 57 70 98 9 50 78 90,20
+dog,9,uniform,10,30 57 70 98 9 50 78 90 20,40
+dog,9,pose_mlp,1,,30
+dog,9,pose_mlp,2,30,57
+dog,9,pose_mlp,3,30 57,70
+dog,9,pose_mlp,4,30 57 70,102
+dog,9,pose_mlp,5,30 57 70 102,92
+dog,9,pose_mlp,6,30 57 70 102 92,10
+dog,9,pose_mlp,7,30 57 70 102 92 10,78
+dog,9,pose_mlp,8,30 57 70 102 92 10 78,43
+dog,9,pose_mlp,9,30 57 70 102 92 10 78 43,63
+dog,9,pose_mlp,10,30 57 70 102 92 10 78 43 63,86
+dog,9,shape_mlp,1,,30
+dog,9,shape_mlp,2,30,57
+dog,9,shape_mlp,3,30 57,70
+dog,9,shape_mlp,4,30 57 70,105
+dog,9,shape_mlp,5,30 57 70 105,62
+dog,9,shape_mlp,6,30 57 70 105 62,78
+dog,9,shape_mlp,7,30 57 70 105 62 78,103
+dog,9,shape_mlp,8,30 57 70 105 62 78 103,84
+dog,9,shape_mlp,9,30 57 70 105 62 78 103 84,104
+dog,9,shape_mlp,10,30 57 70 105 62 78 103 84 104,20
+cloud,0,uniform,1,,25
+cloud,0,uniform,2,25,106
+cloud,0,uniform,3,25 106,65
+cloud,0,uniform,4,25 106 65,93
+cloud,0,uniform,5,25 106 65 93,4
+cloud,0,uniform,6,25 106 65 93 4,45
+cloud,0,uniform,7,25 106 65 93 4 45,73
+cloud,0,uniform,8,25 106 65 93 4 45 73,85
+cloud,0,uniform,9,25 106 65 93 4 45 73 85,15
+cloud,0,uniform,10,25 106 65 93 4 45 73 85 15,35
+cloud,0,pose_mlp,1,,25
+cloud,0,pose_mlp,2,25,106
+cloud,0,pose_mlp,3,25 106,65
+cloud,0,pose_mlp,4,25 106 65,96
+cloud,0,pose_mlp,5,25 106 65 96,88
+cloud,0,pose_mlp,6,25 106 65 96 88,73
+cloud,0,pose_mlp,7,25 106 65 96 88 73,58
+cloud,0,pose_mlp,8,25 106 65 96 88 73 58,47
+cloud,0,pose_mlp,9,25 106 65 96 88 73 58 47,82
+cloud,0,pose_mlp,10,25 106 65 96 88 73 58 47 82,69
+cloud,0,shape_mlp,1,,25
+cloud,0,shape_mlp,2,25,106
+cloud,0,shape_mlp,3,25 106,65
+cloud,0,shape_mlp,4,25 106 65,97
+cloud,0,shape_mlp,5,25 106 65 97,88
+cloud,0,shape_mlp,6,25 106 65 97 88,48
+cloud,0,shape_mlp,7,25 106 65 97 88 48,73
+cloud,0,shape_mlp,8,25 106 65 97 88 48 73,81
+cloud,0,shape_mlp,9,25 106 65 97 88 48 73 81,58
+cloud,0,shape_mlp,10,25 106 65 97 88 48 73 81 58,32
+cloud,1,uniform,1,,43
+cloud,1,uniform,2,43,70
+cloud,1,uniform,3,43 70,57
+cloud,1,uniform,4,43 70 57,83
+cloud,1,uniform,5,43 70 57 83,9
+cloud,1,uniform,6,43 70 57 83 9,22
+cloud,1,uniform,7,43 70 57 83 9 22,91
+cloud,1,uniform,8,43 70 57 83 9 22 91,103
+cloud,1,uniform,9,43 70 57 83 9 22 91 103,33
+cloud,1,uniform,10,43 70 57 83 9 22 91 103 33,53
+cloud,1,pose_mlp,1,,43
+cloud,1,pose_mlp,2,43,70
+cloud,1,pose_mlp,3,43 70,57
+cloud,1,pose_mlp,4,43 70 57,80
+cloud,1,pose_mlp,5,43 70 57 80,88
+cloud,1,pose_mlp,6,43 70 57 80 88,103
+cloud,1,pose_mlp,7,43 70 57 80 88 103,64
+cloud,1,pose_mlp,8,43 70 57 80 88 103 64,21
+cloud,1,pose_mlp,9,43 70 57 80 88 103 64 21,94
+cloud,1,pose_mlp,10,43 70 57 80 88 103 64 21 94,107
+cloud,1,shape_mlp,1,,43
+cloud,1,shape_mlp,2,43,70
+cloud,1,shape_mlp,3,43 70,57
+cloud,1,shape_mlp,4,43 70 57,87
+cloud,1,shape_mlp,5,43 70 57 87,10
+cloud,1,shape_mlp,6,43 70 57 87 10,81
+cloud,1,shape_mlp,7,43 70 57 87 10 81,103
+cloud,1,shape_mlp,8,43 70 57 87 10 81 103,22
+cloud,1,shape_mlp,9,43 70 57 87 10 81 103 22,50
+cloud,1,shape_mlp,10,43 70 57 87 10 81 103 22 50,32
+cloud,2,uniform,1,,98
+cloud,2,uniform,2,98,71
+cloud,2,uniform,3,98 71,57
+cloud,2,uniform,4,98 71 57,84
+cloud,2,uniform,5,98 71 57 84,10
+cloud,2,uniform,6,98 71 57 84 10,37
+cloud,2,uniform,7,98 71 57 84 10 37,23
+cloud,2,uniform,8,98 71 57 84 10 37 23,50
+cloud,2,uniform,9,98 71 57 84 10 37 23 50,63
+cloud,2,uniform,10,98 71 57 84 10 37 23 50 63,78
+cloud,2,pose_mlp,1,,98
+cloud,2,pose_mlp,2,98,71
+cloud,2,pose_mlp,3,98 71,57
+cloud,2,pose_mlp,4,98 71 57,31
+cloud,2,pose_mlp,5,98 71 57 31,64
+cloud,2,pose_mlp,6,98 71 57 31 64,79
+cloud,2,pose_mlp,7,98 71 57 31 64 79,104
+cloud,2,pose_mlp,8,98 71 57 31 64 79 104,91
+cloud,2,pose_mlp,9,98 71 57 31 64 79 104 91,7
+cloud,2,pose_mlp,10,98 71 57 31 64 79 104 91 7,75
+cloud,2,shape_mlp,1,,98
+cloud,2,shape_mlp,2,98,71
+cloud,2,shape_mlp,3,98 71,57
+cloud,2,shape_mlp,4,98 71 57,33
+cloud,2,shape_mlp,5,98 71 57 33,10
+cloud,2,shape_mlp,6,98 71 57 33 10,81
+cloud,2,shape_mlp,7,98 71 57 33 10 81,48
+cloud,2,shape_mlp,8,98 71 57 33 10 81 48,91
+cloud,2,shape_mlp,9,98 71 57 33 10 81 48 91,105
+cloud,2,shape_mlp,10,98 71 57 33 10 81 48 91 105,76
+cloud,3,uniform,1,,41
+cloud,3,uniform,2,41,68
+cloud,3,uniform,3,41 68,55
+cloud,3,uniform,4,41 68 55,81
+cloud,3,uniform,5,41 68 55 81,7
+cloud,3,uniform,6,41 68 55 81 7,20
+cloud,3,uniform,7,41 68 55 81 7 20,101
+cloud,3,uniform,8,41 68 55 81 7 20 101,88
+cloud,3,uniform,9,41 68 55 81 7 20 101 88,51
+cloud,3,uniform,10,41 68 55 81 7 20 101 88 51,30
+cloud,3,pose_mlp,1,,41
+cloud,3,pose_mlp,2,41,68
+cloud,3,pose_mlp,3,41 68,55
+cloud,3,pose_mlp,4,41 68 55,78
+cloud,3,pose_mlp,5,41 68 55 78,86
+cloud,3,pose_mlp,6,41 68 55 78 86,101
+cloud,3,pose_mlp,7,41 68 55 78 86 101,62
+cloud,3,pose_mlp,8,41 68 55 78 86 101 62,19
+cloud,3,pose_mlp,9,41 68 55 78 86 101 62 19,92
+cloud,3,pose_mlp,10,41 68 55 78 86 101 62 19 92,105
+cloud,3,shape_mlp,1,,41
+cloud,3,shape_mlp,2,41,68
+cloud,3,shape_mlp,3,41 68,55
+cloud,3,shape_mlp,4,41 68 55,87
+cloud,3,shape_mlp,5,41 68 55 87,76
+cloud,3,shape_mlp,6,41 68 55 87 76,101
+cloud,3,shape_mlp,7,41 68 55 87 76 101,8
+cloud,3,shape_mlp,8,41 68 55 87 76 101 8,81
+cloud,3,shape_mlp,9,41 68 55 87 76 101 8 81,30
+cloud,3,shape_mlp,10,41 68 55 87 76 101 8 81 30,106
+cloud,4,uniform,1,,80
+cloud,4,uniform,2,80,107
+cloud,4,uniform,3,80 107,66
+cloud,4,uniform,4,80 107 66,93
+cloud,4,uniform,5,80 107 66 93,19
+cloud,4,uniform,6,80 107 66 93 19,46
+cloud,4,uniform,7,80 107 66 93 19 46,5
+cloud,4,uniform,8,80 107 66 93 19 46 5,32
+cloud,4,uniform,9,80 107 66 93 19 46 5 32,60
+cloud,4,uniform,10,80 107 66 93 19 46 5 32 60,72
+cloud,4,pose_mlp,1,,80
+cloud,4,pose_mlp,2,80,107
+cloud,4,pose_mlp,3,80 107,66
+cloud,4,pose_mlp,4,80 107 66,40
+cloud,4,pose_mlp,5,80 107 66 40,73
+cloud,4,pose_mlp,6,80 107 66 40 73,88
+cloud,4,pose_mlp,7,80 107 66 40 73 88,59
+cloud,4,pose_mlp,8,80 107 66 40 73 88 59,100
+cloud,4,pose_mlp,9,80 107 66 40 73 88 59 100,16
+cloud,4,pose_mlp,10,80 107 66 40 73 88 59 100 16,84
+cloud,4,shape_mlp,1,,80
+cloud,4,shape_mlp,2,80,107
+cloud,4,shape_mlp,3,80 107,66
+cloud,4,shape_mlp,4,80 107 66,43
+cloud,4,shape_mlp,5,80 107 66 43,90
+cloud,4,shape_mlp,6,80 107 66 43 90,7
+cloud,4,shape_mlp,7,80 107 66 43 90 7,73
+cloud,4,shape_mlp,8,80 107 66 43 90 7 73,101
+cloud,4,shape_mlp,9,80 107 66 43 90 7 73 101,30
+cloud,4,shape_mlp,10,80 107 66 43 90 7 73 101 30,59
+cloud,5,uniform,1,,23
+cloud,5,uniform,2,23,104
+cloud,5,uniform,3,23 104,63
+cloud,5,uniform,4,23 104 63,91
+cloud,5,uniform,5,23 104 63 91,2
+cloud,5,uniform,6,23 104 63 91 2,43
+cloud,5,uniform,7,23 104 63 91 2 43,71
+cloud,5,uniform,8,23 104 63 91 2 43 71,83
+cloud,5,uniform,9,23 104 63 91 2 43 71 83,13
+cloud,5,uniform,10,23 104 63 91 2 43 71 83 13,33
+cloud,5,pose_mlp,1,,23
+cloud,5,pose_mlp,2,23,104
+cloud,5,pose_mlp,3,23 104,63
+cloud,5,pose_mlp,4,23 104 63,94
+cloud,5,pose_mlp,5,23 104 63 94,86
+cloud,5,pose_mlp,6,23 104 63 94 86,71
+cloud,5,pose_mlp,7,23 104 63 94 86 71,56
+cloud,5,pose_mlp,8,23 104 63 94 86 71 56,45
+cloud,5,pose_mlp,9,23 104 63 94 86 71 56 45,80
+cloud,5,pose_mlp,10,23 104 63 94 86 71 56 45 80,98
+cloud,5,shape_mlp,1,,23
+cloud,5,shape_mlp,2,23,104
+cloud,5,shape_mlp,3,23 104,63
+cloud,5,shape_mlp,4,23 104 63,95
+cloud,5,shape_mlp,5,23 104 63 95,85
+cloud,5,shape_mlp,6,23 104 63 95 85,5
+cloud,5,shape_mlp,7,23 104 63 95 85 5,70
+cloud,5,shape_mlp,8,23 104 63 95 85 5 70,79
+cloud,5,shape_mlp,9,23 104 63 95 85 5 70 79,56
+cloud,5,shape_mlp,10,23 104 63 95 85 5 70 79 56,48
+cloud,6,uniform,1,,99
+cloud,6,uniform,2,99,72
+cloud,6,uniform,3,99 72,58
+cloud,6,uniform,4,99 72 58,85
+cloud,6,uniform,5,99 72 58 85,11
+cloud,6,uniform,6,99 72 58 85 11,38
+cloud,6,uniform,7,99 72 58 85 11 38,24
+cloud,6,uniform,8,99 72 58 85 11 38 24,51
+cloud,6,uniform,9,99 72 58 85 11 38 24 51,64
+cloud,6,uniform,10,99 72 58 85 11 38 24 51 64,79
+cloud,6,pose_mlp,1,,99
+cloud,6,pose_mlp,2,99,72
+cloud,6,pose_mlp,3,99 72,58
+cloud,6,pose_mlp,4,99 72 58,32
+cloud,6,pose_mlp,5,99 72 58 32,65
+cloud,6,pose_mlp,6,99 72 58 32 65,80
+cloud,6,pose_mlp,7,99 72 58 32 65 80,105
+cloud,6,pose_mlp,8,99 72 58 32 65 80 105,92
+cloud,6,pose_mlp,9,99 72 58 32 65 80 105 92,8
+cloud,6,pose_mlp,10,99 72 58 32 65 80 105 92 8,76
+cloud,6,shape_mlp,1,,99
+cloud,6,shape_mlp,2,99,72
+cloud,6,shape_mlp,3,99 72,58
+cloud,6,shape_mlp,4,99 72 58,32
+cloud,6,shape_mlp,5,99 72 58 32,11
+cloud,6,shape_mlp,6,99 72 58 32 11,81
+cloud,6,shape_mlp,7,99 72 58 32 11 81,92
+cloud,6,shape_mlp,8,99 72 58 32 11 81 92,106
+cloud,6,shape_mlp,9,99 72 58 32 11 81 92 106,48
+cloud,6,shape_mlp,10,99 72 58 32 11 81 92 106 48,76
+cloud,7,uniform,1,,104
+cloud,7,uniform,2,104,77
+cloud,7,uniform,3,104 77,63
+cloud,7,uniform,4,104 77 63,90
+cloud,7,uniform,5,104 77 63 90,16
+cloud,7,uniform,6,104 77 63 90 16,43
+cloud,7,uniform,7,104 77 63 90 16 43,2
+cloud,7,uniform,8,104 77 63 90 16 43 2,30
+cloud,7,uniform,9,104 77 63 90 16 43 2 30,57
+cloud,7,uniform,10,104 77 63 90 16 43 2 30 57,69
+cloud,7,pose_mlp,1,,104
+cloud,7,pose_mlp,2,104,77
+cloud,7,pose_mlp,3,104 77,63
+cloud,7,pose_mlp,4,104 77 63,37
+cloud,7,pose_mlp,5,104 77 63 37,70
+cloud,7,pose_mlp,6,104 77 63 37 70,85
+cloud,7,pose_mlp,7,104 77 63 37 70 85,56
+cloud,7,pose_mlp,8,104 77 63 37 70 85 56,97
+cloud,7,pose_mlp,9,104 77 63 37 70 85 56 97,13
+cloud,7,pose_mlp,10,104 77 63 37 70 85 56 97 13,81
+cloud,7,shape_mlp,1,,104
+cloud,7,shape_mlp,2,104,77
+cloud,7,shape_mlp,3,104 77,63
+cloud,7,shape_mlp,4,104 77 63,16
+cloud,7,shape_mlp,5,104 77 63 16,38
+cloud,7,shape_mlp,6,104 77 63 16 38,85
+cloud,7,shape_mlp,7,104 77 63 16 38 85,97
+cloud,7,shape_mlp,8,104 77 63 16 38 85 97,56
+cloud,7,shape_mlp,9,104 77 63 16 38 85 97 56,81
+cloud,7,shape_mlp,10,104 77 63 16 38 85 97 56 81,51
+cloud,8,uniform,1,,84
+cloud,8,uniform,2,84,57
+cloud,8,uniform,3,84 57,70
+cloud,8,uniform,4,84 57 70,97
+cloud,8,uniform,5,84 57 70 97,23
+cloud,8,uniform,6,84 57 70 97 23,50
+cloud,8,uniform,7,84 57 70 97 23 50,9
+cloud,8,uniform,8,84 57 70 97 23 50 9,36
+cloud,8,uniform,9,84 57 70 97 23 50 9 36,64
+cloud,8,uniform,10,84 57 70 97 23 50 9 36 64,76
+cloud,8,pose_mlp,1,,84
+cloud,8,pose_mlp,2,84,57
+cloud,8,pose_mlp,3,84 57,70
+cloud,8,pose_mlp,4,84 57 70,44
+cloud,8,pose_mlp,5,84 57 70 44,77
+cloud,8,pose_mlp,6,84 57 70 44 77,92
+cloud,8,pose_mlp,7,84 57 70 44 77 92,63
+cloud,8,pose_mlp,8,84 57 70 44 77 92 63,104
+cloud,8,pose_mlp,9,84 57 70 44 77 92 63 104,20
+cloud,8,pose_mlp,10,84 57 70 44 77 92 63 104 20,88
+cloud,8,shape_mlp,1,,84
+cloud,8,shape_mlp,2,84,57
+cloud,8,shape_mlp,3,84 57,70
+cloud,8,shape_mlp,4,84 57 70,43
+cloud,8,shape_mlp,5,84 57 70 43,10
+cloud,8,shape_mlp,6,84 57 70 43 10,92
+cloud,8,shape_mlp,7,84 57 70 43 10 92,103
+cloud,8,shape_mlp,8,84 57 70 43 10 92 103,77
+cloud,8,shape_mlp,9,84 57 70 43 10 92 103 77,31
+cloud,8,shape_mlp,10,84 57 70 43 10 92 103 77 31,50
+cloud,9,uniform,1,,30
+cloud,9,uniform,2,30,57
+cloud,9,uniform,3,30 57,70
+cloud,9,uniform,4,30 57 70,98
+cloud,9,uniform,5,30 57 70 98,9
+cloud,9,uniform,6,30 57 70 98 9,50
+cloud,9,uniform,7,30 57 70 98 9 50,78
+cloud,9,uniform,8,30 57 70 98 9 50 78,90
+cloud,9,uniform,9,30 57 70 98 9 50 78 90,20
+cloud,9,uniform,10,30 57 70 98 9 50 78 90 20,40
+cloud,9,pose_mlp,1,,30
+cloud,9,pose_mlp,2,30,57
+cloud,9,pose_mlp,3,30 57,70
+cloud,9,pose_mlp,4,30 57 70,101
+cloud,9,pose_mlp,5,30 57 70 101,93
+cloud,9,pose_mlp,6,30 57 70 101 93,78
+cloud,9,pose_mlp,7,30 57 70 101 93 78,63
+cloud,9,pose_mlp,8,30 57 70 101 93 78 63,52
+cloud,9,pose_mlp,9,30 57 70 101 93 78 63 52,87
+cloud,9,pose_mlp,10,30 57 70 101 93 78 63 52 87,74
+cloud,9,shape_mlp,1,,30
+cloud,9,shape_mlp,2,30,57
+cloud,9,shape_mlp,3,30 57,70
+cloud,9,shape_mlp,4,30 57 70,47
+cloud,9,shape_mlp,5,30 57 70 47,92
+cloud,9,shape_mlp,6,30 57 70 47 92,81
+cloud,9,shape_mlp,7,30 57 70 47 92 81,8
+cloud,9,shape_mlp,8,30 57 70 47 92 81 8,105
+cloud,9,shape_mlp,9,30 57 70 47 92 81 8 105,86
+cloud,9,shape_mlp,10,30 57 70 47 92 81 8 105 86,98
+monkey,0,uniform,1,,9
+monkey,0,uniform,2,9,33
+monkey,0,uniform,3,9 33,37
+monkey,0,uniform,4,9 33 37,45
+monkey,0,uniform,5,9 33 37 45,3
+monkey,0,uniform,6,9 33 37 45 3,15
+monkey,0,uniform,7,9 33 37 45 3 15,39
+monkey,0,uniform,8,9 33 37 45 3 15 39,43
+monkey,0,uniform,9,9 33 37 45 3 15 39 43,6
+monkey,0,uniform,10,9 33 37 45 3 15 39 43 6,35
+monkey,0,pose_mlp,1,,9
+monkey,0,pose_mlp,2,9,33
+monkey,0,pose_mlp,3,9 33,37
+monkey,0,pose_mlp,4,9 33 37,44
+monkey,0,pose_mlp,5,9 33 37 44,47
+monkey,0,pose_mlp,6,9 33 37 44 47,39
+monkey,0,pose_mlp,7,9 33 37 44 47 39,35
+monkey,0,pose_mlp,8,9 33 37 44 47 39 35,42
+monkey,0,pose_mlp,9,9 33 37 44 47 39 35 42,46
+monkey,0,pose_mlp,10,9 33 37 44 47 39 35 42 46,34
+monkey,0,shape_mlp,1,,9
+monkey,0,shape_mlp,2,9,33
+monkey,0,shape_mlp,3,9 33,37
+monkey,0,shape_mlp,4,9 33 37,45
+monkey,0,shape_mlp,5,9 33 37 45,47
+monkey,0,shape_mlp,6,9 33 37 45 47,35
+monkey,0,shape_mlp,7,9 33 37 45 47 35,39
+monkey,0,shape_mlp,8,9 33 37 45 47 35 39,43
+monkey,0,shape_mlp,9,9 33 37 45 47 35 39 43,41
+monkey,0,shape_mlp,10,9 33 37 45 47 35 39 43 41,34
+monkey,1,uniform,1,,16
+monkey,1,uniform,2,16,40
+monkey,1,uniform,3,16 40,36
+monkey,1,uniform,4,16 40 36,44
+monkey,1,uniform,5,16 40 36 44,6
+monkey,1,uniform,6,16 40 36 44 6,10
+monkey,1,uniform,7,16 40 36 44 6 10,34
+monkey,1,uniform,8,16 40 36 44 6 10 34,46
+monkey,1,uniform,9,16 40 36 44 6 10 34 46,3
+monkey,1,uniform,10,16 40 36 44 6 10 34 46 3,13
+monkey,1,pose_mlp,1,,16
+monkey,1,pose_mlp,2,16,40
+monkey,1,pose_mlp,3,16 40,36
+monkey,1,pose_mlp,4,16 40 36,43
+monkey,1,pose_mlp,5,16 40 36 43,46
+monkey,1,pose_mlp,6,16 40 36 43 46,34
+monkey,1,pose_mlp,7,16 40 36 43 46 34,22
+monkey,1,pose_mlp,8,16 40 36 43 46 34 22,42
+monkey,1,pose_mlp,9,16 40 36 43 46 34 22 42,47
+monkey,1,pose_mlp,10,16 40 36 43 46 34 22 42 47,37
+monkey,1,shape_mlp,1,,16
+monkey,1,shape_mlp,2,16,40
+monkey,1,shape_mlp,3,16 40,36
+monkey,1,shape_mlp,4,16 40 36,44
+monkey,1,shape_mlp,5,16 40 36 44,34
+monkey,1,shape_mlp,6,16 40 36 44 34,46
+monkey,1,shape_mlp,7,16 40 36 44 34 46,42
+monkey,1,shape_mlp,8,16 40 36 44 34 46 42,22
+monkey,1,shape_mlp,9,16 40 36 44 34 46 42 22,47
+monkey,1,shape_mlp,10,16 40 36 44 34 46 42 22 47,25
+monkey,2,uniform,1,,47
+monkey,2,uniform,2,47,39
+monkey,2,uniform,3,47 39,35
+monkey,2,uniform,4,47 39 35,43
+monkey,2,uniform,5,47 39 35 43,1
+monkey,2,uniform,6,47 39 35 43 1,9
+monkey,2,uniform,7,47 39 35 43 1 9,5
+monkey,2,uniform,8,47 39 35 43 1 9 5,13
+monkey,2,uniform,9,47 39 35 43 1 9 5 13,33
+monkey,2,uniform,10,47 39 35 43 1 9 5 13 33,37
+monkey,2,pose_mlp,1,,47
+monkey,2,pose_mlp,2,47,39
+monkey,2,pose_mlp,3,47 39,35
+monkey,2,pose_mlp,4,47 39 35,42
+monkey,2,pose_mlp,5,47 39 35 42,45
+monkey,2,pose_mlp,6,47 39 35 42 45,37
+monkey,2,pose_mlp,7,47 39 35 42 45 37,33
+monkey,2,pose_mlp,8,47 39 35 42 45 37 33,40
+monkey,2,pose_mlp,9,47 39 35 42 45 37 33 40,43
+monkey,2,pose_mlp,10,47 39 35 42 45 37 33 40 43,32
+monkey,2,shape_mlp,1,,47
+monkey,2,shape_mlp,2,47,39
+monkey,2,shape_mlp,3,47 39,35
+monkey,2,shape_mlp,4,47 39 35,44
+monkey,2,shape_mlp,5,47 39 35 44,33
+monkey,2,shape_mlp,6,47 39 35 44 33,42
+monkey,2,shape_mlp,7,47 39 35 44 33 42,37
+monkey,2,shape_mlp,8,47 39 35 44 33 42 37,45
+monkey,2,shape_mlp,9,47 39 35 44 33 42 37 45,34
+monkey,2,shape_mlp,10,47 39 35 44 33 42 37 45 34,41
+monkey,3,uniform,1,,41
+monkey,3,uniform,2,41,33
+monkey,3,uniform,3,41 33,37
+monkey,3,uniform,4,41 33 37,45
+monkey,3,uniform,5,41 33 37 45,3
+monkey,3,uniform,6,41 33 37 45 3,11
+monkey,3,uniform,7,41 33 37 45 3 11,7
+monkey,3,uniform,8,41 33 37 45 3 11 7,15
+monkey,3,uniform,9,41 33 37 45 3 11 7 15,35
+monkey,3,uniform,10,41 33 37 45 3 11 7 15 35,39
+monkey,3,pose_mlp,1,,41
+monkey,3,pose_mlp,2,41,33
+monkey,3,pose_mlp,3,41 33,37
+monkey,3,pose_mlp,4,41 33 37,44
+monkey,3,pose_mlp,5,41 33 37 44,47
+monkey,3,pose_mlp,6,41 33 37 44 47,39
+monkey,3,pose_mlp,7,41 33 37 44 47 39,35
+monkey,3,pose_mlp,8,41 33 37 44 47 39 35,42
+monkey,3,pose_mlp,9,41 33 37 44 47 39 35 42,45
+monkey,3,pose_mlp,10,41 33 37 44 47 39 35 42 45,34
+monkey,3,shape_mlp,1,,41
+monkey,3,shape_mlp,2,41,33
+monkey,3,shape_mlp,3,41 33,37
+monkey,3,shape_mlp,4,41 33 37,45
+monkey,3,shape_mlp,5,41 33 37 45,47
+monkey,3,shape_mlp,6,41 33 37 45 47,35
+monkey,3,shape_mlp,7,41 33 37 45 47 35,43
+monkey,3,shape_mlp,8,41 33 37 45 47 35 43,39
+monkey,3,shape_mlp,9,41 33 37 45 47 35 43 39,34
+monkey,3,shape_mlp,10,41 33 37 45 47 35 43 39 34,40
+monkey,4,uniform,1,,35
+monkey,4,uniform,2,35,43
+monkey,4,uniform,3,35 43,39
+monkey,4,uniform,4,35 43 39,47
+monkey,4,uniform,5,35 43 39 47,1
+monkey,4,uniform,6,35 43 39 47 1,9
+monkey,4,uniform,7,35 43 39 47 1 9,5
+monkey,4,uniform,8,35 43 39 47 1 9 5,13
+monkey,4,uniform,9,35 43 39 47 1 9 5 13,33
+monkey,4,uniform,10,35 43 39 47 1 9 5 13 33,37
+monkey,4,pose_mlp,1,,35
+monkey,4,pose_mlp,2,35,43
+monkey,4,pose_mlp,3,35 43,39
+monkey,4,pose_mlp,4,35 43 39,32
+monkey,4,pose_mlp,5,35 43 39 32,45
+monkey,4,pose_mlp,6,35 43 39 32 45,37
+monkey,4,pose_mlp,7,35 43 39 32 45 37,41
+monkey,4,pose_mlp,8,35 43 39 32 45 37 41,34
+monkey,4,pose_mlp,9,35 43 39 32 45 37 41 34,47
+monkey,4,pose_mlp,10,35 43 39 32 45 37 41 34 47,40
+monkey,4,shape_mlp,1,,35
+monkey,4,shape_mlp,2,35,43
+monkey,4,shape_mlp,3,35 43,39
+monkey,4,shape_mlp,4,35 43 39,47
+monkey,4,shape_mlp,5,35 43 39 47,33
+monkey,4,shape_mlp,6,35 43 39 47 33,45
+monkey,4,shape_mlp,7,35 43 39 47 33 45,37
+monkey,4,shape_mlp,8,35 43 39 47 33 45 37,41
+monkey,4,shape_mlp,9,35 43 39 47 33 45 37 41,34
+monkey,4,shape_mlp,10,35 43 39 47 33 45 37 41 34,40
+monkey,5,uniform,1,,42
+monkey,5,uniform,2,42,34
+monkey,5,uniform,3,42 34,46
+monkey,5,uniform,4,42 34 46,22
+monkey,5,uniform,5,42 34 46 22,0
+monkey,5,uniform,6,42 34 46 22 0,44
+monkey,5,uniform,7,42 34 46 22 0 44,36
+monkey,5,uniform,8,42 34 46 22 0 44 36,40
+monkey,5,uniform,9,42 34 46 22 0 44 36 40,9
+monkey,5,uniform,10,42 34 46 22 0 44 36 40 9,3
+monkey,5,pose_mlp,1,,42
+monkey,5,pose_mlp,2,42,34
+monkey,5,pose_mlp,3,42 34,46
+monkey,5,pose_mlp,4,42 34 46,37
+monkey,5,pose_mlp,5,42 34 46 37,40
+monkey,5,pose_mlp,6,42 34 46 37 40,32
+monkey,5,pose_mlp,7,42 34 46 37 40 32,44
+monkey,5,pose_mlp,8,42 34 46 37 40 32 44,35
+monkey,5,pose_mlp,9,42 34 46 37 40 32 44 35,39
+monkey,5,pose_mlp,10,42 34 46 37 40 32 44 35 39,45
+monkey,5,shape_mlp,1,,42
+monkey,5,shape_mlp,2,42,34
+monkey,5,shape_mlp,3,42 34,46
+monkey,5,shape_mlp,4,42 34 46,37
+monkey,5,shape_mlp,5,42 34 46 37,32
+monkey,5,shape_mlp,6,42 34 46 37 32,39
+monkey,5,shape_mlp,7,42 34 46 37 32 39,44
+monkey,5,shape_mlp,8,42 34 46 37 32 39 44,35
+monkey,5,shape_mlp,9,42 34 46 37 32 39 44 35,41
+monkey,5,shape_mlp,10,42 34 46 37 32 39 44 35 41,45
+monkey,6,uniform,1,,43
+monkey,6,uniform,2,43,35
+monkey,6,uniform,3,43 35,39
+monkey,6,uniform,4,43 35 39,47
+monkey,6,uniform,5,43 35 39 47,1
+monkey,6,uniform,6,43 35 39 47 1,9
+monkey,6,uniform,7,43 35 39 47 1 9,5
+monkey,6,uniform,8,43 35 39 47 1 9 5,13
+monkey,6,uniform,9,43 35 39 47 1 9 5 13,33
+monkey,6,uniform,10,43 35 39 47 1 9 5 13 33,37
+monkey,6,pose_mlp,1,,43
+monkey,6,pose_mlp,2,43,35
+monkey,6,pose_mlp,3,43 35,39
+monkey,6,pose_mlp,4,43 35 39,32
+monkey,6,pose_mlp,5,43 35 39 32,45
+monkey,6,pose_mlp,6,43 35 39 32 45,37
+monkey,6,pose_mlp,7,43 35 39 32 45 37,41
+monkey,6,pose_mlp,8,43 35 39 32 45 37 41,34
+monkey,6,pose_mlp,9,43 35 39 32 45 37 41 34,47
+monkey,6,pose_mlp,10,43 35 39 32 45 37 41 34 47,40
+monkey,6,shape_mlp,1,,43
+monkey,6,shape_mlp,2,43,35
+monkey,6,shape_mlp,3,43 35,39
+monkey,6,shape_mlp,4,43 35 39,47
+monkey,6,shape_mlp,5,43 35 39 47,33
+monkey,6,shape_mlp,6,43 35 39 47 33,45
+monkey,6,shape_mlp,7,43 35 39 47 33 45,37
+monkey,6,shape_mlp,8,43 35 39 47 33 45 37,41
+monkey,6,shape_mlp,9,43 35 39 47 33 45 37 41,34
+monkey,6,shape_mlp,10,43 35 39 47 33 45 37 41 34,40
+monkey,7,uniform,1,,36
+monkey,7,uniform,2,36,44
+monkey,7,uniform,3,36 44,32
+monkey,7,uniform,4,36 44 32,40
+monkey,7,uniform,5,36 44 32 40,2
+monkey,7,uniform,6,36 44 32 40 2,10
+monkey,7,uniform,7,36 44 32 40 2 10,6
+monkey,7,uniform,8,36 44 32 40 2 10 6,14
+monkey,7,uniform,9,36 44 32 40 2 10 6 14,34
+monkey,7,uniform,10,36 44 32 40 2 10 6 14 34,42
+monkey,7,pose_mlp,1,,36
+monkey,7,pose_mlp,2,36,44
+monkey,7,pose_mlp,3,36 44,32
+monkey,7,pose_mlp,4,36 44 32,39
+monkey,7,pose_mlp,5,36 44 32 39,42
+monkey,7,pose_mlp,6,36 44 32 39 42,34
+monkey,7,pose_mlp,7,36 44 32 39 42 34,46
+monkey,7,pose_mlp,8,36 44 32 39 42 34 46,37
+monkey,7,pose_mlp,9,36 44 32 39 42 34 46 37,40
+monkey,7,pose_mlp,10,36 44 32 39 42 34 46 37 40,45
+monkey,7,shape_mlp,1,,36
+monkey,7,shape_mlp,2,36,44
+monkey,7,shape_mlp,3,36 44,32
+monkey,7,shape_mlp,4,36 44 32,25
+monkey,7,shape_mlp,5,36 44 32 25,34
+monkey,7,shape_mlp,6,36 44 32 25 34,46
+monkey,7,shape_mlp,7,36 44 32 25 34 46,39
+monkey,7,shape_mlp,8,36 44 32 25 34 46 39,40
+monkey,7,shape_mlp,9,36 44 32 25 34 46 39 40,33
+monkey,7,shape_mlp,10,36 44 32 25 34 46 39 40 33,43
+monkey,8,uniform,1,,33
+monkey,8,uniform,2,33,41
+monkey,8,uniform,3,33 41,37
+monkey,8,uniform,4,33 41 37,45
+monkey,8,uniform,5,33 41 37 45,3
+monkey,8,uniform,6,33 41 37 45 3,11
+monkey,8,uniform,7,33 41 37 45 3 11,7
+monkey,8,uniform,8,33 41 37 45 3 11 7,15
+monkey,8,uniform,9,33 41 37 45 3 11 7 15,35
+monkey,8,uniform,10,33 41 37 45 3 11 7 15 35,39
+monkey,8,pose_mlp,1,,33
+monkey,8,pose_mlp,2,33,41
+monkey,8,pose_mlp,3,33 41,37
+monkey,8,pose_mlp,4,33 41 37,44
+monkey,8,pose_mlp,5,33 41 37 44,47
+monkey,8,pose_mlp,6,33 41 37 44 47,39
+monkey,8,pose_mlp,7,33 41 37 44 47 39,35
+monkey,8,pose_mlp,8,33 41 37 44 47 39 35,42
+monkey,8,pose_mlp,9,33 41 37 44 47 39 35 42,45
+monkey,8,pose_mlp,10,33 41 37 44 47 39 35 42 45,34
+monkey,8,shape_mlp,1,,33
+monkey,8,shape_mlp,2,33,41
+monkey,8,shape_mlp,3,33 41,37
+monkey,8,shape_mlp,4,33 41 37,45
+monkey,8,shape_mlp,5,33 41 37 45,47
+monkey,8,shape_mlp,6,33 41 37 45 47,35
+monkey,8,shape_mlp,7,33 41 37 45 47 35,43
+monkey,8,shape_mlp,8,33 41 37 45 47 35 43,39
+monkey,8,shape_mlp,9,33 41 37 45 47 35 43 39,34
+monkey,8,shape_mlp,10,33 41 37 45 47 35 43 39 34,40
+monkey,9,uniform,1,,11
+monkey,9,uniform,2,11,35
+monkey,9,uniform,3,11 35,39
+monkey,9,uniform,4,11 35 39,47
+monkey,9,uniform,5,11 35 39 47,1
+monkey,9,uniform,6,11 35 39 47 1,5
+monkey,9,uniform,7,11 35 39 47 1 5,41
+monkey,9,uniform,8,11 35 39 47 1 5 41,45
+monkey,9,uniform,9,11 35 39 47 1 5 41 45,8
+monkey,9,uniform,10,11 35 39 47 1 5 41 45 8,14
+monkey,9,pose_mlp,1,,11
+monkey,9,pose_mlp,2,11,35
+monkey,9,pose_mlp,3,11 35,39
+monkey,9,pose_mlp,4,11 35 39,46
+monkey,9,pose_mlp,5,11 35 39 46,33
+monkey,9,pose_mlp,6,11 35 39 46 33,41
+monkey,9,pose_mlp,7,11 35 39 46 33 41,37
+monkey,9,pose_mlp,8,11 35 39 46 33 41 37,44
+monkey,9,pose_mlp,9,11 35 39 46 33 41 37 44,32
+monkey,9,pose_mlp,10,11 35 39 46 33 41 37 44 32,36
+monkey,9,shape_mlp,1,,11
+monkey,9,shape_mlp,2,11,35
+monkey,9,shape_mlp,3,11 35,39
+monkey,9,shape_mlp,4,11 35 39,47
+monkey,9,shape_mlp,5,11 35 39 47,44
+monkey,9,shape_mlp,6,11 35 39 47 44,33
+monkey,9,shape_mlp,7,11 35 39 47 44 33,37
+monkey,9,shape_mlp,8,11 35 39 47 44 33 37,41
+monkey,9,shape_mlp,9,11 35 39 47 44 33 37 41,45
+monkey,9,shape_mlp,10,11 35 39 47 44 33 37 41 45,34
