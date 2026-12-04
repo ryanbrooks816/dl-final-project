@@ -1,0 +1,71 @@
+{
+  "resolution": 160,
+  "bounds_per_axis": [
+    -1.05,
+    1.05
+  ],
+  "domain": "unit sphere, z >= 0",
+  "sample_count_per_surface": 50000,
+  "surface_seed": 0,
+  "holdout_seed": 0,
+  "budgets": [
+    5,
+    10
+  ],
+  "scenes": [
+    {
+      "scene": "pig",
+      "camera_count": 45,
+      "held_out": [
+        12,
+        22,
+        27,
+        35
+      ],
+      "unique_sets_across_methods_and_budgets": 58,
+      "gt_bbox_diagonal": 1.3830203005055206,
+      "gt_self_sample_error_pct": 0.18654708794874567
+    },
+    {
+      "scene": "dog",
+      "camera_count": 108,
+      "held_out": [
+        29,
+        54,
+        67,
+        89
+      ],
+      "unique_sets_across_methods_and_budgets": 60,
+      "gt_bbox_diagonal": 1.2583657595401923,
+      "gt_self_sample_error_pct": 0.1757743199314859
+    },
+    {
+      "scene": "cloud",
+      "camera_count": 108,
+      "held_out": [
+        29,
+        54,
+        67,
+        89
+      ],
+      "unique_sets_across_methods_and_budgets": 60,
+      "gt_bbox_diagonal": 1.342351456456976,
+      "gt_self_sample_error_pct": 0.1990600196947836
+    },
+    {
+      "scene": "monkey",
+      "camera_count": 48,
+      "held_out": [
+        12,
+        24,
+        29,
+        38
+      ],
+      "unique_sets_across_methods_and_budgets": 44,
+      "gt_bbox_diagonal": 1.0361239169237837,
+      "gt_self_sample_error_pct": 0.19238801174351805
+    }
+  ],
+  "improvement_pp": "uniform minus learned error, both in percent of the ground-truth bbox diagonal",
+  "selections_sha256": "473dd9b25db7af72c203f23f83c4346547d5210eebb6bf4996dddd50846b3a00"
+}

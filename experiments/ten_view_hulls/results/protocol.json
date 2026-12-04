@@ -1,0 +1,87 @@
+{
+  "resolution": 160,
+  "surface_samples_per_mesh": 50000,
+  "selection_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "grid_lower": [
+    -1.05,
+    -1.05,
+    -1.05
+  ],
+  "grid_upper": [
+    1.05,
+    1.05,
+    1.05
+  ],
+  "domain": "unit sphere, z >= 0",
+  "subsets_source": "team selection code",
+  "python": "3.14.6",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "scikit-image": "0.26.0",
+    "trimesh": "5.2.2",
+    "Pillow": "12.3.0",
+    "matplotlib": "3.11.0"
+  },
+  "scenes": [
+    {
+      "scene": "pig",
+      "camera_count": 45,
+      "held_out": [
+        12,
+        22,
+        27,
+        35
+      ],
+      "example_camera": 12,
+      "gt_projection_iou": {
+        "12": 0.9834995804978093,
+        "22": 0.9847726778333696,
+        "27": 0.9839312081994267,
+        "35": 0.9841997544003275
+      },
+      "self_sample_error_pct": 0.18654708794874567,
+      "input_sha256": "108c8314d92a0be0821be1313233665971b007eb8df42daa143ff1319fcbc55c"
+    },
+    {
+      "scene": "dog",
+      "camera_count": 108,
+      "held_out": [
+        29,
+        54,
+        67,
+        89
+      ],
+      "example_camera": 29,
+      "gt_projection_iou": {
+        "29": 0.9773546642631816,
+        "54": 0.9734708063021316,
+        "67": 0.9765572105619499,
+        "89": 0.9716769740969795
+      },
+      "self_sample_error_pct": 0.1757743199314859,
+      "input_sha256": "45db2e5ce1314232f4969f910ac20d104568f10bcb5a4c6f76a1a22588f71434"
+    }
+  ]
+}

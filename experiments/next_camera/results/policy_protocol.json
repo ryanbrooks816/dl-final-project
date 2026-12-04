@@ -1,0 +1,113 @@
+{
+  "scenes": {
+    "pig": {
+      "count": 45,
+      "held_out": [
+        12,
+        22,
+        27,
+        35
+      ],
+      "anchors": [
+        9,
+        15,
+        41,
+        38,
+        32,
+        8,
+        40,
+        33,
+        31,
+        10
+      ],
+      "training_states": 252,
+      "rig_sha256": "453a9ab354904c2545ab1b5c5721cd2b51600c29e2664eea72f4d6d5566b3277"
+    },
+    "dog": {
+      "count": 108,
+      "held_out": [
+        29,
+        54,
+        67,
+        89
+      ],
+      "anchors": [
+        25,
+        43,
+        98,
+        41,
+        80,
+        23,
+        99,
+        104,
+        84,
+        30
+      ],
+      "training_states": 252,
+      "rig_sha256": "7ff9c49d6600b336a4a24c8c209151d5c6c22ff3054dced122043fdad59a37f4"
+    },
+    "cloud": {
+      "count": 108,
+      "held_out": [
+        29,
+        54,
+        67,
+        89
+      ],
+      "anchors": [
+        25,
+        43,
+        98,
+        41,
+        80,
+        23,
+        99,
+        104,
+        84,
+        30
+      ],
+      "training_states": 252,
+      "rig_sha256": "7ff9c49d6600b336a4a24c8c209151d5c6c22ff3054dced122043fdad59a37f4"
+    },
+    "monkey": {
+      "count": 48,
+      "held_out": [
+        12,
+        24,
+        29,
+        38
+      ],
+      "anchors": [
+        9,
+        16,
+        47,
+        41,
+        35,
+        42,
+        43,
+        36,
+        33,
+        11
+      ],
+      "training_states": 252,
+      "rig_sha256": "0b6682478a7ccb04c4e6d0ae689d3b17322b6bf3f1a94cd9e5981cb2b36e10c9"
+    }
+  },
+  "epochs": 60,
+  "hidden_widths": [
+    48,
+    24
+  ],
+  "training_trajectories_per_scene": 36,
+  "candidates_per_state": 24,
+  "selection_grid": 48,
+  "python": "3.14.6",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "scikit-image": "0.26.0",
+    "trimesh": "5.2.2",
+    "Pillow": "12.3.0"
+  }
+}
