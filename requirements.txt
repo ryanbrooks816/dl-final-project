@@ -1,5 +1,14 @@
 numpy>=1.24
 scipy>=1.10
 trimesh>=4.0
-pytest>=7.0
 matplotlib>=3.7
+pandas>=2.0
+ipykernel>=6.0
+nbclient>=0.10
+nbformat>=5.10
+pyhocon>=0.3.61
+paramiko>=3.4
+Pillow
+scikit-image
+requests
+torch>=2.0
