@@ -57,9 +57,14 @@ def camera_geometry(
     return centers, directions / lengths[:, None]
 
 
-def camera_projections(camera_archive: Path, indices: Iterable[int]) -> Iterator[np.ndarray]:
-    """Read the 3 x 4 projection for each requested camera."""
+def camera_projections(
+    camera_archive: Path, indices: Iterable[int] | None = None
+) -> Iterator[np.ndarray]:
+    """Read the 3 x 4 projection for each requested camera, or all cameras."""
     with np.load(camera_archive, allow_pickle=False) as arrays:
+        if indices is None:
+            indices = range(sum(key.startswith("scale_mat_") for key in arrays.files))
+
         for i in indices:
             try:
                 # Load the projection matrix P = K[R | t] = world_mat @ scale_mat
@@ -76,8 +81,9 @@ def nearest_selected_views(directions: np.ndarray, eligible: np.ndarray, selecte
     
     angles = angular_distances(directions[eligible], directions[selected])
     
-    nearest_cameras = selected[angles.argmin(axis=1)]
-    nearest_angles = angles.min(axis=1)
+    nearest = angles.argmin(axis=1)
+    nearest_cameras = selected[nearest]
+    nearest_angles = angles[np.arange(len(eligible)), nearest]
 
     selected_mask = np.isin(eligible, selected)
     nearest_cameras[selected_mask] = eligible[selected_mask]

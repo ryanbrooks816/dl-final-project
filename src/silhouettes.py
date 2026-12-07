@@ -69,3 +69,17 @@ def project_silhouette(mesh, projection, image_size):
     canvas.draw()
 
     return np.asarray(canvas.buffer_rgba())[:, :, 0] < 128
+
+
+def silhouette_support(points, projection, mask, *, near=0.0):
+    """Keep grid points that project inside the foreground silhouette."""
+    pixels = points @ projection[:, :3].T + projection[:, 3]
+    front = pixels[:, 2] > near
+    x, y = np.rint(pixels[:, :2] / np.where(front, pixels[:, 2], 1)[:, None]).astype(int).T
+
+    height, width = mask.shape
+    inside = front & (x >= 0) & (x < width) & (y >= 0) & (y < height)
+
+    support = np.zeros(len(points), dtype=bool)
+    support[inside] = mask[y[inside], x[inside]]
+    return support

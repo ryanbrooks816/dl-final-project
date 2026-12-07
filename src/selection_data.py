@@ -14,8 +14,8 @@ from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
 from camera_geometry import camera_projections
-from config import NTR_SYN_ROOT, RCTRANS_ROOT, ROOT, TARGET, TRANSPARENT_SHAPES_ROOT
-from silhouettes import project_silhouette
+from config import NTR_SYN_ROOT, RCTRANS_ROOT, TARGET, TRANSPARENT_SHAPES_ROOT
+from silhouettes import project_silhouette, silhouette_support
 
 class HullSettings(TypedDict):
     resolution: int
@@ -24,13 +24,6 @@ class HullSettings(TypedDict):
     seed: int
 
 HULL_SETTINGS: HullSettings = {"resolution": 64, "samples": 8192, "threshold": 0.02, "seed": 0}
-
-RECONSTRUCTION_SPLITS = {
-    "train": ["cat", "cloud", "dog", "pig"],
-    "validation": ["hand", "monkey"],
-    "test": ["bowl", "rabbit", "squirrel"],
-}
-
 
 @dataclass
 class Scene:
@@ -67,8 +60,8 @@ def load_scenes(registry):
 
     # Data loading of the three datasets. 
     
-    # The TransparentShapeDataset is the only one with held-out cameras, so we use 
-    # that to define the held-out cameras for the other two datasets.
+    # Use held-out cameras from the run registry for NTR and RCTrans.
+    # TransparentShapeDataset records its held-out cameras in scene.json.
 
     for path in sorted(RCTRANS_ROOT.glob("*")):
         if (path / "gt.ply").is_file():
@@ -82,11 +75,7 @@ def load_scenes(registry):
 
     scenes = {}
     for name, (folder, target, y_up) in folders.items():
-        archive = folder / "cameras_sphere.npz"
-        with np.load(archive, allow_pickle=False) as cameras:
-            count = sum(key.startswith("scale_mat_") for key in cameras.files)
-        
-        projections = np.stack(list(camera_projections(archive, range(count)))).astype(np.float64)
+        projections = np.stack(list(camera_projections(folder / "cameras_sphere.npz"))).astype(np.float64)
         centers = np.linalg.solve(projections[:, :, :3], -projections[:, :, 3:])[..., 0]
         
         # Relative to the object
@@ -103,7 +92,7 @@ def load_scenes(registry):
         poses = np.concatenate([offsets / radius, np.log(radius / np.median(radius))], axis=1)
         images = {int(path.stem): path for path in (folder / "image").glob("*.png")}
         
-        if not set(images) <= set(range(count)):
+        if not all(0 <= index < len(projections) for index in images):
             raise ValueError(f"Image indices do not match calibration in {folder}")
         
         scenes[name] = Scene(
@@ -119,19 +108,25 @@ def load_scenes(registry):
     return scenes
 
 
-def reconstruction_states(registry, *, include_ray_off=False):
-    """Resolve matched one-camera additions from canonical runs without copying F-scores."""
-    runs = {row["run_id"]: row for row in registry["runs"]}
+def reconstruction_states(records):
+    """
+    Retrieve the saved reconstruction runs for next view selection was used.
+    Each row lists the starting run, the cameras it used, and the extra cameras
+    tested in separate runs.
+    """
     grouped = defaultdict(list)
-    for child in runs.values():
+
+    for child in records.values():
         if child.get("added_camera") is None or child["status"] != "measured":
             continue
-        if not include_ray_off and child["supervision"].get("directions") == "disabled in refinement":
+        if child["supervision"].get("directions") == "disabled in refinement":
             continue
-        parent = runs[child["parent_run"]]
+
+        parent = records[child["parent_run"]]
         key = child["added_camera"]
         acquired, held_out = set(parent["selected"]), set(parent["held_out"])
         fields = ("backend", "dataset", "case", "training_seed", "iterations", "supervision", "backend_settings")
+
         if (key in acquired | held_out or set(child["selected"]) != acquired | {key}
                 or set(child["held_out"]) != held_out or any(child[k] != parent[k] for k in fields)):
             raise ValueError(f"Unmatched candidate {child['run_id']}")
@@ -139,23 +134,30 @@ def reconstruction_states(registry, *, include_ray_off=False):
         before, after = (row["measurements"]["final"] for row in (parent, child))
         if before["surface_protocol"] != "standard" or after["surface_protocol"] != "standard":
             raise ValueError(f"Unexpected scoring protocol in {child['run_id']}")
-        grouped[parent["run_id"]].append((key, after["surface"]["f_score"] - before["surface"]["f_score"],
-                                          child["run_id"]))
+
+        grouped[parent["run_id"]].append((key, after["surface"]["f_score"] - before["surface"]["f_score"], child["run_id"]))
 
     states = []
     for parent_id, options in sorted(grouped.items()):
-        parent = runs[parent_id]
+        parent = records[parent_id]
         candidates, gains, children = map(list, zip(*sorted(options)))
         if len(set(candidates)) != len(candidates):
             raise ValueError(f"Duplicate candidate in {parent_id}")
-        states.append(dict(case=parent["case"], backend=parent["backend"], parent=parent_id,
-                           acquired=parent["selected"], held_out=parent["held_out"], candidates=candidates,
-                           gains=gains, children=children))
+        states.append(dict(
+            case=parent["case"],
+            backend=parent["backend"],
+            parent=parent_id,
+            acquired=parent["selected"],
+            held_out=parent["held_out"],
+            candidates=candidates,
+            gains=gains,
+            children=children
+        ))
     return states
 
 
 class HullTeacher:
-    """Measure visual-hull surface gain from reference silhouettes in a scene."""
+    """Build and score visual hulls from an object's reference silhouettes."""
 
     def __init__(self, scene, *, resolution=64, samples=8192, threshold=0.02, seed=0):
         self.scene, self.samples, self.seed = scene, samples, seed
@@ -172,16 +174,13 @@ class HullTeacher:
         self.threshold = threshold * np.linalg.norm(self.reference.extents)
         self.truth_tree = cKDTree(self.truth)
         # Caching
-        self.camera_index = {}
+        self.supports = {}
         self.scores = {}
 
     def support(self, index):
-        """
-        Reuse the projected silhouette if already computed, otherwise project 
-        the reference mesh into the camera and cache the result.
-        """
-        if index in self.camera_index:
-            return self.camera_index[index]
+        """Return the grid points inside this camera's reference silhouette. Cache the mask of those points."""
+        if index in self.supports:
+            return self.supports[index]
         projection = self.scene.camera_projections[index].copy()
         with Image.open(self.scene.image_paths[index]) as image:
             width, height = image.size
@@ -191,25 +190,8 @@ class HullTeacher:
         mask = project_silhouette(self.reference, projection, size)
         if not mask.any():
             raise ValueError(f"Reference silhouette is empty in {self.scene.folder}, camera {index}")
-        self.camera_index[index] = self.mask_support(index, mask, projection=projection)
-        return self.camera_index[index]
-
-    def mask_support(self, index, mask, *, projection=None):
-        """Project the fixed grid into one binary silhouette."""
-        pixels = self.pixels(index, mask.shape, projection=projection)
-        support = np.zeros(len(self.points), dtype=bool)
-        valid = pixels >= 0
-        support[valid] = mask.ravel()[pixels[valid]]
-        return support
-
-    def pixels(self, index, shape, *, projection=None):
-        height, width = shape
-        projection = self.scene.camera_projections[index] if projection is None else projection
-        pixels = self.points @ projection[:, :3].T + projection[:, 3]
-        front = pixels[:, 2] > 1e-8
-        x, y = np.rint(pixels[:, :2] / np.where(front, pixels[:, 2], 1)[:, None]).astype(int).T
-        valid = front & (x >= 0) & (x < width) & (y >= 0) & (y < height)
-        return np.where(valid, y * width + x, -1)
+        self.supports[index] = silhouette_support(self.points, projection, mask, near=1e-8)
+        return self.supports[index]
 
     def mesh_from_volume(self, volume):
         if not volume.any():
@@ -236,10 +218,6 @@ class HullTeacher:
             volume = np.logical_and.reduce([self.support(index) for index in key])
             self.scores[key] = self.surface_metrics(volume)["f_score"]
         return self.scores[key]
-
-
-def load_registry():
-    return json.loads((ROOT / "results/experiments.json").read_text())
 
 
 def label_input_hashes(scene):
@@ -296,7 +274,7 @@ def _sample_hull_states(case, teacher, *, count, seed):
 
 
 def _benchmark_hulls(teacher, indices):
-    """Time projection preparation and one reconstruction per distinct view subset."""
+    """Time the silhouette projections, then time and score hulls using three through eight views."""
     start = perf_counter()
     for index in indices:
         teacher.support(index)

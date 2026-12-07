@@ -1,7 +1,20 @@
 import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from pathlib import Path
+
+from config import ROOT
+
+
+def load_registry(path: Path = ROOT / "results/experiments.json"):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def run_records(registry):
+    records = {run["run_id"]: run for run in registry["runs"]}
+    assert len(records) == len(registry["runs"]), "Duplicate reconstruction run IDs"
+    return records
 
 
 def _status_label(run, measurements):
@@ -19,14 +32,18 @@ def _status_label(run, measurements):
 
 
 def load_results(path: Path):
-    registry = json.loads(Path(path).read_text(encoding="utf-8"))
-    SURFACE = registry["surface_protocol"]
-    records = {run["run_id"]: run for run in registry["runs"]}
+    """Load the registry and flatten the fields used in the reconstruction comparisons."""
+    registry = load_registry(path)
+    records = run_records(registry)
 
     assert registry["schema_version"] == 1
-    assert len(records) == len(registry["runs"])
-    assert SURFACE == {"samples": 100_000, "threshold_fraction": 0.01, "seed": 0}
+    assert registry["surface_protocol"] == {"samples": 100_000, "threshold_fraction": 0.01, "seed": 0}
 
+    fields = (
+        "run_id", "backend", "case", "experiment_type", "budget", "strategy",
+        "selection_seed", "selected", "held_out", "iterations", "parent_run", "validation"
+    )
+    rows = []
     for run_id, run in records.items():
         selected, held_out = run["selected"], run["held_out"]
         assert len(set(selected)) == len(selected) == run["budget"], run_id
@@ -38,52 +55,28 @@ def load_results(path: Path):
             if "surface" in result:
                 assert result["surface_protocol"] == "standard", (run_id, stage)
 
-    rows = []
-
-    for run in records.values():
         # Read reused scores from the run that produced them.
-        measured_run = records[run["parent_run"]] if run.get("measurements_from_parent") else run
-        measurements = measured_run["measurements"]
-
-        row = run.copy()
-        row.update(
-            measurement_run=measured_run["run_id"],
-            stage1_schedule_iterations=run.get("backend_settings", {}).get("stage1_schedule_iterations"),
-            job_id=run.get("job", {}).get("id"),
-            job_state=run.get("job", {}).get("state"),
-            status=_status_label(run, measurements),
-            failure_reason=run.get("failure_reason"),
-            manifest=", ".join(measured_run["provenance"].get("manifest", [])),
-            metric_source=", ".join(measured_run["provenance"].get("evaluation", [])),
-        )
+        source = records[run["parent_run"]] if run.get("measurements_from_parent") else run
+        measurements = source["measurements"]
+        row = {field: run[field] for field in fields}
+        row["status"] = _status_label(run, measurements)
 
         masks = measurements.get("training_masks", [])
         row["training_mask_iou"] = np.mean([view["iou"] for view in masks]) if masks else None
 
-        for stage in ("initial", "final"):
-            result = measurements.get(stage, {})
-            surface = result.get("surface", {})
-
-            ious = [
-                view["iou"]
-                for view in result.get("silhouettes", [])
-                if "iou" in view
-            ]
-
-            metrics = {
-                "f_score": surface.get("f_score"),
-                "precision": surface.get("precision"),
-                "recall": surface.get("recall"),
-                "normal_consistency": surface.get("normal_consistency"),
-                "normalized_chamfer": surface.get("chamfer_l1_over_gt_diagonal"),
-                "held_out_iou": np.mean(ious) if ious else None,
-                "rescored_mesh": result.get("rescored_mesh")
-            }
-
-            row.update({
-                f"{stage}_{key}": value
-                for key, value in metrics.items()
-            })
+        initial = measurements.get("initial", {}).get("surface", {})
+        final = measurements.get("final", {})
+        surface = final.get("surface", {})
+        ious = [view["iou"] for view in final.get("silhouettes", []) if "iou" in view]
+        row.update(
+            initial_f_score=initial.get("f_score"),
+            final_f_score=surface.get("f_score"),
+            final_precision=surface.get("precision"),
+            final_recall=surface.get("recall"),
+            final_normal_consistency=surface.get("normal_consistency"),
+            final_normalized_chamfer=surface.get("chamfer_l1_over_gt_diagonal"),
+            final_held_out_iou=np.mean(ious) if ious else None,
+        )
 
         rows.append(row)
 
@@ -105,21 +98,20 @@ def validate_ntr_baselines(baseline_results, records):
         "refinement": 5_000
     }
 
-    for run in baseline_results.itertuples():
-        assert run.training_seed == 0
-        assert run.iterations == EXPECTED_ITERATIONS
-        assert len(run.held_out) == 4
-
-        child = records[run.run_id]
+    for run_id in baseline_results.run_id:
+        child = records[run_id]
+        assert child["training_seed"] == 0
+        assert child["iterations"] == EXPECTED_ITERATIONS
+        assert len(child["held_out"]) == 4
 
         if "imported_checkpoint" not in child.get("hashes", {}):
-            assert run.stage1_schedule_iterations == 300_000
+            assert child["backend_settings"]["stage1_schedule_iterations"] == 300_000
 
-        if run.experiment_type == "nested_budget":
-            parent = records[run.parent_run]
+        if child["experiment_type"] == "nested_budget":
+            parent = records[child["parent_run"]]
 
-            assert set(run.selected) < set(parent["selected"])
-            assert run.held_out == parent["held_out"]
+            assert set(child["selected"]) < set(parent["selected"])
+            assert child["held_out"] == parent["held_out"]
 
             for field in (
                 "backend",
@@ -131,7 +123,7 @@ def validate_ntr_baselines(baseline_results, records):
                 "supervision",
                 "hashes"
             ):
-                assert child[field] == parent[field], (run.run_id, field)
+                assert child[field] == parent[field], (run_id, field)
 
     # Ensure comparisons use the same evaluation cameras within each object
     for case, scene in baseline_results.groupby("case"):
