@@ -1,0 +1,4 @@
+comparison,pairs,wins,losses,ties,mean_difference
+uniform vs clustered,4,3,0,1,0.42438433995672487
+uniform vs random,3,3,0,0,0.04618892981287248
+uniform vs elevation,4,2,2,0,-0.030568963184468508
