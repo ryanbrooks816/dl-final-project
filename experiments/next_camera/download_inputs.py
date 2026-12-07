@@ -9,6 +9,8 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlencode
 
+from config import NTR_SYN_ROOT
+
 
 def matches(path, manifest_entry):
     if not path.is_file() or path.stat().st_size != int(manifest_entry["bytes"]):
@@ -69,7 +71,9 @@ def fetch(data_dir, manifest_entry):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data_dir", type=Path, help="Parent directory for the four scene folders")
+    parser.add_argument(
+        "data_dir", nargs="?", default=NTR_SYN_ROOT, type=Path, help="Parent directory for the four scene folders"
+    )
     args = parser.parse_args()
     download_count = 0
     with Path(__file__).with_name("inputs.csv").open(newline="") as manifest:

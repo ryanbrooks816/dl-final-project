@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from config import NTR_SYN_ROOT
+
 from features import FeatureGrid
 from policy import (
     METHODS,
@@ -163,7 +165,7 @@ def write_csv(path, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--data", type=Path, default=NTR_SYN_ROOT)
     parser.add_argument("--results", type=Path, required=True)
     args = parser.parse_args()
     sequences = read_uniform_sequences(args.results / "selections.csv")

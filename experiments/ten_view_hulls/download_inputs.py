@@ -9,6 +9,8 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlencode
 
+from config import NTR_SYN_ROOT
+
 
 def matches(path, row):
     """Check both the byte count and the SHA-256 digest from the manifest."""
@@ -55,7 +57,9 @@ def fetch(data_dir, row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data_dir", type=Path, help="Parent directory for the pig and dog folders")
+    parser.add_argument(
+        "data_dir", nargs="?", default=NTR_SYN_ROOT, type=Path, help="Parent directory for the pig and dog folders"
+    )
     args = parser.parse_args()
     manifest_path = Path(__file__).with_name("inputs.csv")
     with manifest_path.open(newline="") as manifest:

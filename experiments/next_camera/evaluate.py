@@ -17,6 +17,8 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 from PIL import Image
 
+from config import NTR_SYN_ROOT
+
 from team_views import camera_projections
 from visual_hull import (
     SilhouetteCarver,
@@ -418,7 +420,7 @@ def write_csv(path, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--data", required=True, type=Path, help="Parent directory of the scene folders"
+        "--data", default=NTR_SYN_ROOT, type=Path, help="Parent directory of the scene folders"
     )
     parser.add_argument(
         "--selections",

@@ -12,6 +12,8 @@ import numpy as np
 import trimesh
 from PIL import Image, ImageDraw
 
+from config import NTR_SYN_ROOT
+
 from team_views import camera_geometry, camera_projections, choose_views, nearest_selected_views
 from visual_hull import SilhouetteCarver, SurfaceReference, VoxelGrid, mesh_from_occupancy, touches_boundary
 
@@ -245,7 +247,10 @@ def summarize_trials(trials, scene_records):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scenes", nargs="+", type=Path, help="Official synthetic scene folders")
+    parser.add_argument(
+        "scenes", nargs="*", type=Path, default=[NTR_SYN_ROOT / "pig", NTR_SYN_ROOT / "dog"],
+        help="Official synthetic scene folders",
+    )
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--resolution", type=int, default=160)
     parser.add_argument("--samples", type=int, default=50000)

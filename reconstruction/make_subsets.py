@@ -1,9 +1,13 @@
 import os
 import shutil
+import sys
+from pathlib import Path
+
 import numpy as np
 
-import sys
-src = 'data/' + sys.argv[1]
+NTR_SYN_ROOT = Path("../data/ntr/syn")
+
+src = NTR_SYN_ROOT / sys.argv[1]
 cams = np.load(f'{src}/cameras_sphere.npz')
 n = len(os.listdir(f'{src}/image'))
 
@@ -50,7 +54,8 @@ def choose_views(strategy, k=10, seed=0):
 
 for s in ['uniform', 'clustered', 'random', 'elevation']:
     views = choose_views(s)
-    dst = f'{src}_{s}'
+    # Stage the generated subset in the upstream runner's working directory.
+    dst = Path('data') / f'{src.name}_{s}'
     for sub in ['image', 'mask', 'normal']:
         os.makedirs(f'{dst}/{sub}', exist_ok=True)
         files = sorted(os.listdir(f'{src}/{sub}'))

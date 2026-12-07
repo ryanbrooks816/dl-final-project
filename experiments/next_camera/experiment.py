@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from config import NTR_SYN_ROOT
+
 from features import FeatureGrid, POSE_NAMES, SHAPE_NAMES
 from policy import (
     SCENES,
@@ -187,7 +189,7 @@ def rollout(scene, weights_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--data", type=Path, default=NTR_SYN_ROOT)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--weights", type=Path, help="Replay using an existing models directory")
     args = parser.parse_args()
