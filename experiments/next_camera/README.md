@@ -29,20 +29,20 @@ The experiment uses annotated object outlines and a known scene volume. The team
 
 ## Reproduce
 
-Install the packages into a Python environment. The original versions are in `results/policy_protocol.json`. For an interactive notebook session, install Jupyter in that environment as well. To fetch just the masks, cameras and ground-truth meshes, the downloader requires curl and verifies 317 public files against the included hashes. From the repository root, run the following commands. If you already have the four scene folders locally, pass their parent directory as the data path.
+Install the packages into a Python environment. The original versions are in `results/policy_protocol.json`. For an interactive notebook session, install Jupyter in that environment as well. The downloader requires curl and verifies 317 public files against the included hashes. The commands use the shared synthetic dataset directory by default.
 
 ```sh
 cd experiments/next_camera
 python -m pip install -r requirements.txt
-python download_inputs.py data
+python download_inputs.py
 python test_features.py
 python verify_results.py results
-python experiment.py --data data --weights results/models --out replay
+python experiment.py --weights results/models --out replay
 python verify_results.py replay
-python evaluate.py --data data --selections replay/selections.csv --out replay
-python diagnose_gain.py --data data --results replay
+python evaluate.py --selections replay/selections.csv --out replay
+python diagnose_gain.py --results replay
 ```
 
-To train the eight checkpoints again, run `python experiment.py --data data --out retrained`, then run the evaluation command using `retrained/selections.csv`. Rerunning camera selection from the included weights reproduced the entire saved acquisition log in the original environment. The frozen IDs also let you evaluate different reconstruction methods on exactly the same photos. Tiny numerical differences can affect choices among tied angles across platforms.
+To train the eight checkpoints again, run `python experiment.py --out retrained`, then run the evaluation command using `retrained/selections.csv`. Rerunning camera selection from the included weights reproduced the entire saved acquisition log in the original environment. The frozen IDs also let you evaluate different reconstruction methods on exactly the same photos. Tiny numerical differences can affect choices among tied angles across platforms.
 
 The data originate in the official [pig](https://drive.google.com/drive/folders/1Tv0Q1MeptgkqruQkW4rlpAKLyiR8zskz), [dog](https://drive.google.com/drive/folders/1sAnC7JG80bejwTq7IsYgptgnd4jhLL4G), [cloud](https://drive.google.com/drive/folders/140uQz1MkU6XqsIYK-aTVjBMj0LphmjKA) and [monkey](https://drive.google.com/drive/folders/1RdV74KvcxdHp_Qc-hxgrJkLM1uir5R09) scene folders.
