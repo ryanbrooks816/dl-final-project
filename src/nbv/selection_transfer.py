@@ -1,58 +1,160 @@
-from hashlib import sha256
-import json
+from collections import Counter
+
 import numpy as np
+import torch
 
-from view_selection import DEPLOYMENT_TRAIN, decision_metrics, geometric_scores, frozen_features, candidate_weights, fit_correction, corrected
-
-def fingerprint(value):
-    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
-
-
-def file_hash(path):
-    with path.open("rb") as stream:
-        return sha256_stream(stream)
+from .view_selection import view_inputs, geometric_scores, decision_metrics
+from .selection_helpers import fingerprint, file_hash, data_fingerprint
 
 
-def sha256_stream(stream):
-    digest = sha256()
-    for chunk in iter(lambda: stream.read(2**20), b""):
-        digest.update(chunk)
-    return digest.hexdigest()
+"""Model correction to measured reconstruction gains"""
+
+DEPLOYMENT_TRAIN = ("cat", "hand")  # used by evaluate_adaptation to fit a correction for NTR
+RIDGE = 0.5
+
+@torch.inference_mode()
+def frozen_features(model, scene, rgb, row, *, gain_scale=20):
+    """
+    Extract the learned features preceding the selector's final
+    prediction layer and its original predicted gains.
+
+    Returns:
+        features: Array of shape (num_candidates, hidden_size).
+                  The default model has 24 hidden features.
+        base: Array of shape (num_candidates,) containing
+              predicted visual-hull gains in F-score units.
+    """
+    x, q, images = view_inputs(
+        scene.camera_poses, 
+        rgb if model.image is not None else None, 
+        row["acquired"], 
+        row["candidates"]
+    )
+    device = next(model.parameters()).device
+    valid = torch.ones(1, len(x), dtype=torch.bool, device=device)
+    acquired_rgb = images[None].to(device) if images is not None else None
+    fused = model.representation(x[None].to(device), q[None].to(device), valid, acquired_rgb)
+    hidden = model.head[:-1](fused)[0]
+    base = model.head[-1](hidden).squeeze(-1).cpu().numpy() / gain_scale
+    return hidden.cpu().numpy().astype(float), base.astype(float)
 
 
-def image_fingerprints(rows, scenes):
-    acquired = sorted({(row["case"], i) for row in rows for i in row["acquired"]})
-    return {f"{case}/{i}": file_hash(scenes[case].image_paths[i]) for case, i in acquired}
+def candidate_weights(rows):
+    """Balance the contribution of training objects and starting states."""
+    cases = Counter(row["case"] for row in rows)
+    num_cases = len(cases)
+
+    weights = []
+    for row in rows:
+        num_states = cases[row["case"]]
+        num_candidates = len(row["gains"])
+        weight = 1 / (num_cases * num_states * num_candidates)
+        weights.append(np.full(num_candidates, weight))
+
+    return np.concatenate(weights)
 
 
-def data_fingerprint(rows, scenes):
-    cases = sorted({row["case"] for row in rows})
-    calibrations = {case: file_hash(scenes[case].folder / "cameras_sphere.npz") for case in cases}
-    return fingerprint([rows, image_fingerprints(rows, scenes), calibrations])
+
+def fit_correction(rows, features, predictions):
+    """
+    Fit a regularized linear correction to the difference between measured 
+    reconstruction gains and the original selector's predictions.
+
+    Center the features and residuals within each starting state to emphasize 
+    differences between candidate views. Estimate the intercept separately to calibrate 
+    absolutegain predictions.
+    """
+    # Weight each object equally
+    sample_weights = candidate_weights(rows)
+
+    # Standardize features using weighted training statistics
+    raw = np.concatenate(features)
+    mean = np.average(raw, axis=0, weights=sample_weights)
+    variance = np.average((raw - mean)**2, axis=0, weights=sample_weights)
+    scale = np.maximum(np.sqrt(variance), 1e-4)
+    standardized = [(x - mean) / scale for x in features]
+
+    # Compute the residuals of the original model predictions
+    residuals = [np.asarray(row["gains"]) - base for row, base in zip(rows, predictions)]
+
+    # Center within each starting state to emphasize
+    # differences in utility between candidate viewpoints
+    x = np.concatenate([z - z.mean(axis=0) for z in standardized])
+    y = np.concatenate([e - e.mean() for e in residuals])
+
+    # Solve the weighted ridge regression
+    ridge = RIDGE * np.eye(x.shape[1])
+    coefficients = np.linalg.solve(
+        x.T @ (sample_weights[:, None] * x) + ridge,
+        x.T @ (sample_weights * y)
+    )
+
+    # Fit the intercept using the uncentered residuals
+    intercept = np.average(
+        np.concatenate(residuals) - np.concatenate(standardized) @ coefficients, weights=sample_weights
+    )
+
+    return {
+        "mean": mean.tolist(),
+        "scale": scale.tolist(),
+        "weights": coefficients.tolist(),
+        "intercept": float(intercept),
+        "ridge": RIDGE,
+    }
+
+
+def corrected(head, features, base):
+    """Apply the learned correction to a new candidate."""
+    x = (features - head["mean"]) / head["scale"]
+    return base + head["intercept"] + np.clip(x, -5., 5.) @ head["weights"]
 
 
 """Optical diagnostics for adaptation to measured reconstruction gains"""
 
 def released_optics(scene, acquired):
-    """Use acquired released directions and validity for an oracle-only diagnostic."""
+    """
+    Extract three optical descriptors for each acquired view:
+        1. Fraction of sampled pixels with usable directions.
+        2. Concentration of the valid refracted directions.
+        3. Mean variation between horizontally adjacent valid direction samples.
+
+    Released directions and validity masks contain referencd information, so these 
+    features are for oracle diagnostics.
+    """
     direction = np.load(scene.folder / "out_dir.npy", mmap_mode="r")
     valid = np.load(scene.folder / "valid_mask.npy", mmap_mode="r")
+    
     features = []
     for camera in acquired:
-        draws = np.asarray(direction[camera, ::8, ::8], dtype=float)
+        # Exclude invalid, non-finite and near-zero directions
+        sampled = np.asarray(direction[camera, ::8, ::8], dtype=float)
         mask = valid[camera, ::8, ::8] > 0
-        mask &= np.isfinite(draws).all(axis=-1) & (np.linalg.norm(draws, axis=-1) > 0.5)
-        vectors = draws[mask]
+        
+        # Exclude invalid, non-finite and near-zero directions
+        mask &= np.isfinite(sampled).all(axis=-1) & (np.linalg.norm(sampled, axis=-1) > 0.5)
+        vectors = sampled[mask]
         if not len(vectors):
             raise ValueError(f"No usable released directions for {scene.folder.name}/{camera}")
+        
+        # Concentration of refracted directions
         concentration = np.linalg.norm(vectors.mean(axis=0))
+        
+        # Variation between adjacent valid directions
         adjacent = mask[:, 1:] & mask[:, :-1]
-        local_change = np.linalg.norm(draws[:, 1:] - draws[:, :-1], axis=-1)[adjacent]
+        local_change = np.linalg.norm(sampled[:, 1:] - sampled[:, :-1], axis=-1)[adjacent]
         features.append([mask.mean(), concentration, local_change.mean() if adjacent.any() else 0.])
+    
     return np.asarray(features)
 
 
 def oracle_features(scene, row):
+    """
+    Aggregate acquired optical descriptors for each candidate,
+    weighting acquired views by their cosine similarity to
+    the candidate's camera direction.
+
+    Returns an array of shape (num_candidates, 3).
+    """
     acquired, candidates = row["acquired"], row["candidates"]
     descriptors = released_optics(scene, acquired)
     cosine = scene.camera_poses[candidates, :3] @ scene.camera_poses[acquired, :3].T
@@ -60,12 +162,18 @@ def oracle_features(scene, row):
     return weights @ descriptors / weights.sum(axis=1, keepdims=True)
 
 
-"""Experiment orchestration"""
-
 def evaluate_adaptation(rows, scenes, models, *, gain_scale=20):
-    """Test corrections on one RCTrans object at a time, fitting on the other four. For NaturalTransRecon, use the correction fitted on RCTrans cat and hand."""
-    rc = [row for row in rows if row["backend"] == "RCTrans"] # Used to fit the corrections
-    ntr = [row for row in rows if row["backend"] == "NaturalTransRecon"] # Used to testing
+    """
+    Evaluate frozen-feature corrections using measured reconstruction gains.
+
+    Perform leave-one-object-out cross-validation on RCTrans. Fit a separate correction 
+    on RCTrans cat and hand for evaluation on NaturalTransRecon and subsequent acquisition
+    experiments.
+
+    Return acquisition decisions, fitted correction metadata, and fingerprints of experimental inputs.
+    """
+    rc = [row for row in rows if row["backend"] == "RCTrans"]
+    ntr = [row for row in rows if row["backend"] == "NaturalTransRecon"]
     families = sorted({row["case"] for row in rc})
     assert set(DEPLOYMENT_TRAIN) < set(families)
     assert set(families).isdisjoint(row["case"] for row in ntr)
@@ -144,7 +252,7 @@ def evaluate_adaptation(rows, scenes, models, *, gain_scale=20):
         } for case in families
     }
 
-    # Fit a correction for each RCTrans object using LOOCV
+    # Hold out each RCTrans object and fit on the remaining objects
     for family in families:
         train = [row for row in rc if row["case"] != family]
         heads = {name: fit_head(train, name) for name in variants}
@@ -158,22 +266,23 @@ def evaluate_adaptation(rows, scenes, models, *, gain_scale=20):
         }
         record([row for row in rc if row["case"] == family], heads, offset)
 
-    # Preemtively fit a correction for deployment on NaturalTransRecon using the
+    # Preemtively fit a correction for deployment on NaturalTransRecon using the 
     # RCTrans cat and hand objects
     train = [row for row in rc if row["case"] in DEPLOYMENT_TRAIN]
     head = fit_head(train, "Adapted RGB attention")
     offset = calibration_offset(train)
     record(ntr, {"Adapted RGB attention": head}, offset)
     return {
-        "folds": splits,
-        "decisions": decisions,
+        "folds": splits, 
+        "decisions": decisions, 
         "optical_source_hashes": optical_sources,
         "evaluation_data_fingerprint": data_fingerprint(rows, scenes),
         "deployment": {
             "train": list(DEPLOYMENT_TRAIN),
-            "head": head,
+            "head": head, 
             "head_sha256": fingerprint(head),
-            "intercept_only": offset,
+            "intercept_only": offset, 
             "training_fingerprint": data_fingerprint(train, scenes)
         },
     }
+

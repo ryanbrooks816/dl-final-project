@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="748" viewBox="0 0 800 748" role="img" aria-labelledby="title desc">
+<title id="title">ViewSelector architecture</title><desc id="desc">Acquired camera poses and optional acquired RGB images are encoded and normalized. Candidate poses use the same pose encoder. Masked mean pooling or four-head cross-attention produces context. The prediction head concatenates candidate embedding, context and four geometric features derived from raw camera poses and the validity mask.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1e293b;text-anchor:middle;font-size:16px}.label{font-size:18px;font-weight:600}.sub{font-size:14px;fill:#475569}.tiny{font-size:13px;fill:#475569}.neutral{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}.blue{fill:#eff6ff;stroke:#60a5fa;stroke-width:1.6}.amber{fill:#fffbeb;stroke:#d97706;stroke-width:1.6;stroke-dasharray:7 4}.teal{fill:#f0fdfa;stroke:#0d9488;stroke-width:1.6}.green{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.6}.wire{stroke:#64748b;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}.line{stroke:#64748b;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+</style></defs>
+<rect width="800" height="748" fill="#fff"/>
+<!-- Inputs -->
+<rect class="neutral" x="24" y="24" width="220" height="58" rx="9"/><text class="label" x="134" y="48">Acquired poses</text><text class="sub" x="134" y="68">4 features per view</text>
+<rect class="neutral" x="290" y="24" width="220" height="58" rx="9"/><text class="label" x="400" y="48">Acquired RGB</text><text class="sub" x="400" y="68">3 × 56 × 56 per view</text>
+<rect class="neutral" x="556" y="24" width="220" height="58" rx="9"/><text class="label" x="666" y="48">Candidate poses</text><text class="sub" x="666" y="68">4 features per view</text>
+<!-- Encoders -->
+<path class="wire" d="M134 82V114"/><path class="wire" d="M400 82V114"/><path class="wire" d="M666 82V114"/>
+<rect class="blue" x="24" y="114" width="220" height="83" rx="9"/><text class="label" x="134" y="141">Pose MLP</text><text x="134" y="165">4 → 48 → 48</text><text class="tiny" x="134" y="184">Shared weights</text>
+<rect class="amber" x="290" y="114" width="220" height="83" rx="9"/><text class="label" x="400" y="141">Image CNN</text><text x="400" y="165">3 × 56 × 56 → 48</text><text class="tiny" x="400" y="184">Optional RGB encoder</text>
+<rect class="blue" x="556" y="114" width="220" height="83" rx="9"/><text class="label" x="666" y="141">Pose MLP</text><text x="666" y="165">4 → 48 → 48</text><text class="tiny" x="666" y="184">Shared weights</text>
+<!-- Token fusion -->
+<path class="line" d="M134 197V218H267 M400 197V218H267"/><path class="wire" d="M267 218V238"/>
+<rect class="neutral" x="125" y="238" width="284" height="69" rx="9"/><text class="label" x="267" y="260">Add embeddings</text><text class="sub" x="267" y="281">Pose + image (if enabled)</text><text class="sub" x="267" y="298">Layer normalization</text>
+<!-- Aggregation and geometry -->
+<path class="wire" d="M267 307V359"/><text class="tiny" x="315" y="331">Keys / values</text>
+<path class="wire" d="M666 197V323H390V359"/><text class="tiny" x="508" y="315">Queries (attention only)</text>
+<rect class="teal" x="85" y="359" width="364" height="106" rx="9"/><text class="label" x="267" y="386">Context aggregation</text><text x="267" y="410">Masked mean or 4-head cross-attention</text><text class="sub" x="267" y="432">Ignore padded acquired views</text><text class="sub" x="267" y="451">48 features per candidate</text>
+<rect class="neutral" x="512" y="359" width="246" height="106" rx="9"/><text class="label" x="635" y="386">Geometric features</text><text class="sub" x="635" y="407">From raw poses + valid mask</text><text class="sub" x="635" y="427">Max / min / mean cosine</text><text class="sub" x="635" y="446">log(view count) · 4 features</text>
+<!-- Candidate bypass -->
+<path class="wire" d="M666 218H784V486H480V516"/>
+<path class="line" d="M267 465V486H350 M635 465V486H350"/><path class="wire" d="M350 486V516"/>
+<text class="tiny" x="560" y="505">Candidate embedding (48)</text>
+<!-- Head -->
+<rect class="blue" x="145" y="516" width="510" height="88" rx="9"/><text class="label" x="400" y="543">Concatenate + prediction head</text><text class="sub" x="400" y="566">48 candidate + 48 context + 4 geometry</text><text x="400" y="589">100 → 48 → 24 → 1</text>
+<path class="wire" d="M400 604V632"/>
+<rect class="green" x="255" y="632" width="290" height="54" rx="9"/><text class="label" x="400" y="655">Predicted gain</text><text class="sub" x="400" y="675">One scalar per candidate</text>
+<!-- Legend -->
+<rect class="amber" x="145" y="711" width="16" height="16" rx="3"/><text class="sub" x="170" y="724" style="text-anchor:start">Optional image encoder</text><rect class="teal" x="435" y="711" width="16" height="16" rx="3"/><text class="sub" x="460" y="724" style="text-anchor:start">Ablated aggregation method</text>
+</svg>

@@ -1,6 +1,5 @@
 from copy import deepcopy
 from time import perf_counter
-from collections import Counter
 
 import numpy as np
 import torch
@@ -179,10 +178,6 @@ def selector_loss(predictions, labels, *, rank_weight=0.10):
 
 """Inference and evaluation"""
 
-DEPLOYMENT_TRAIN = ("cat", "hand")  # used by evaluate_adaptation to fit a correction for NTR
-RIDGE = 0.5
-
-
 @torch.inference_mode()
 def predict(model, poses, rgb, acquired, candidates, *, gain_scale=20):
     """Return the predicted gains for the candidate views and the time taken to compute them (ms)."""
@@ -214,6 +209,20 @@ def geometric_scores(poses, acquired, candidates):
     }
 
 
+def antipodal_scores(poses, acquired, candidates):
+    """
+    Score candidates by their minimum angular separation from acquired cameras, 
+    treating opposite viewing directions as equivalent.
+    """
+    acquired_directions = poses[acquired, :3]
+    candidate_directions = poses[candidates, :3]
+
+    cosine = candidate_directions @ acquired_directions.T
+    similarity = np.clip(np.abs(cosine), 0.0, 1.0)
+
+    return np.arccos(similarity.max(axis=1)).astype(np.float32)
+
+
 def decision_metrics(gains, predicted=None, *, tie=0.0025):
     """
     Compute decision metrics for a set of candidate views.
@@ -241,59 +250,3 @@ def decision_metrics(gains, predicted=None, *, tie=0.0025):
     return dict(gain=float(gain), regret=float(best - gain),
                 top=float(top), pair=float(pair), eligible_pairs=int(comparable.sum()))
 
-
-"""Model correction to measured reconstruction gains"""
-
-@torch.inference_mode()
-def frozen_features(model, scene, rgb, row, *, gain_scale=20):
-    x, q, images = view_inputs(
-        scene.camera_poses,
-        rgb if model.image is not None else None,
-        row["acquired"],
-        row["candidates"]
-    )
-    device = next(model.parameters()).device
-    valid = torch.ones(1, len(x), dtype=torch.bool, device=device)
-    acquired_rgb = images[None].to(device) if images is not None else None
-    fused = model.representation(x[None].to(device), q[None].to(device), valid, acquired_rgb)
-    hidden = model.head[:-1](fused)[0]
-    base = model.head[-1](hidden).squeeze(-1).cpu().numpy() / gain_scale
-    return hidden.cpu().numpy().astype(float), base.astype(float)
-
-
-def candidate_weights(rows):
-    cases = Counter(row["case"] for row in rows)
-    return np.concatenate([
-        np.full(len(row["gains"]), 1 / (len(cases) * cases[row["case"]] * len(row["gains"])))
-        for row in rows
-    ])
-
-
-def fit_correction(rows, features, predictions):
-    """
-    Fit a correction to the difference between predicted and measured gain.
-
-    1. Weight every training example equally
-    2. Standardize the features to have zero mean and unit variance
-    3. Calculate the residuals between the measured and predicted gain
-    4. Center to emphasize usefulness over difference in absolute gain
-    5. Fit a ridge regression to the residuals using the standardized features
-    """
-    weights = candidate_weights(rows)
-    raw = np.concatenate(features)
-    mean = np.average(raw, axis=0, weights=weights)
-    scale = np.maximum(np.sqrt(np.average((raw - mean)**2, axis=0, weights=weights)), 1e-4)
-    standardized = [(x - mean) / scale for x in features]
-    x = np.concatenate([z - z.mean(axis=0) for z in standardized])
-    residuals = [np.asarray(row["gains"]) - base for row, base in zip(rows, predictions)]
-    centered = np.concatenate([e - e.mean() for e in residuals])
-    ridge = RIDGE * np.eye(x.shape[1])
-    weights_fit = np.linalg.solve(x.T @ (weights[:, None] * x) + ridge, x.T @ (weights * centered))
-    intercept = np.average(np.concatenate(residuals) - np.concatenate(standardized) @ weights_fit, weights=weights)
-    return dict(mean=mean.tolist(), scale=scale.tolist(), weights=weights_fit.tolist(),
-                intercept=float(intercept), ridge=RIDGE)
-
-
-def corrected(head, features, base):
-    x = (features - head["mean"]) / head["scale"]
-    return base + head["intercept"] + np.clip(x, -5., 5.) @ head["weights"]

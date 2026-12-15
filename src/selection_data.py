@@ -82,7 +82,7 @@ def load_scenes(registry):
         offsets = centers - target
         radius = np.linalg.norm(offsets, axis=1, keepdims=True)
         # The TransparentShapeDataset uses a Y-up coordinate system, but the other two datasets use Z-up. 
-        # We flip the Y-axis to match the other two datasets.
+        # Rotate the camera offsets from Y-up to Z-up.
         if y_up:
             offsets = offsets[:, [0, 2, 1]] * [1, -1, 1]
         
@@ -168,7 +168,7 @@ class HullTeacher:
         # Grid constructed around the object's target point
         self.points = np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), axis=-1).reshape(-1, 3)
         self.points += scene.target_point
-        # Load the masks
+        # Load and sample the reference mesh.
         self.reference = trimesh.load(scene.folder / "gt.ply", force="mesh", process=False)
         self.truth = trimesh.sample.sample_surface(self.reference, samples, seed=seed)[0]
         self.threshold = threshold * np.linalg.norm(self.reference.extents)
@@ -177,19 +177,22 @@ class HullTeacher:
         self.supports = {}
         self.scores = {}
 
+    def reference_mask(self, index, *, width=256):
+        with Image.open(self.scene.image_paths[index]) as image:
+            image_width, image_height = image.size
+        size = (width, round(width * image_height / image_width))
+        projection = self.scene.camera_projections[index].copy()
+        projection[:2] *= np.array(size)[:, None] / np.array([image_width, image_height])[:, None]
+        mask = project_silhouette(self.reference, projection, size)
+        if not mask.any():
+            raise ValueError(f"Reference silhouette is empty in {self.scene.folder}, camera {index}")
+        return mask, projection
+
     def support(self, index):
         """Return the grid points inside this camera's reference silhouette. Cache the mask of those points."""
         if index in self.supports:
             return self.supports[index]
-        projection = self.scene.camera_projections[index].copy()
-        with Image.open(self.scene.image_paths[index]) as image:
-            width, height = image.size
-        # Apply the same raster scale to the mesh and the grid projection
-        size = (256, round(256 * height / width))
-        projection[:2] *= np.array([size[0] / width, size[1] / height])[:, None]
-        mask = project_silhouette(self.reference, projection, size)
-        if not mask.any():
-            raise ValueError(f"Reference silhouette is empty in {self.scene.folder}, camera {index}")
+        mask, projection = self.reference_mask(index)
         self.supports[index] = silhouette_support(self.points, projection, mask, near=1e-8)
         return self.supports[index]
 
