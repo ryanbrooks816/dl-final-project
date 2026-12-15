@@ -2,6 +2,13 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.pyc
-results/
-data/
+.ipynb_checkpoints/
+.virtual_documents/
+kernel-ipc-*
 .DS_Store
+/results/meshes
+/archived
+data/
+runs/
+/reconstruction/NaturalTransRecon
+src/oscar_connect.ipynb

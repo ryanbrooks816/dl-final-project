@@ -12,3 +12,5 @@ Pillow
 scikit-image
 requests
 torch>=2.0
+remotezip
+opencv-python-headless

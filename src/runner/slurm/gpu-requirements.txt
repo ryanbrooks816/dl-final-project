@@ -1,0 +1,11 @@
+# Python 3.9; torch/torchvision/kaolin are installed by setup.slurm.
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.8.4
+pandas==2.2.3
+opencv-python-headless==4.10.0.84
+pyhocon==0.3.61
+PyMCubes==0.1.6
+trimesh==4.4.9
+tensorboard==2.17.1
+tqdm==4.66.5
