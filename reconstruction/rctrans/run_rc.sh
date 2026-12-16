@@ -7,6 +7,6 @@
 #SBATCH -o logs/%x_%j.log
 source ~/.bashrc
 conda activate rctrans
-cd ~/csci2470/RCTrans/TransRecon
+cd "$SLURM_SUBMIT_DIR"
 python init_shape.py --case $1 || exit 1
 python optim_transparent.py --case $1 --conf $2 --val_error

@@ -2,7 +2,7 @@ import sys
 import os
 import shutil
 import numpy as np
-sys.path.insert(0, os.path.expanduser('~/dl-final-project/experiments/ten_view_hulls'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from team_views import camera_geometry, choose_views
 
 

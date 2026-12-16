@@ -7,7 +7,7 @@
 #SBATCH -o logs/%x_%j.log
 source ~/.bashrc
 conda activate csci2470
-cd ~/csci2470/NaturalTransRecon
+cd "$SLURM_SUBMIT_DIR"
 if [ $2 -le 1 ]; then python exp_runner.py --case $1 || exit 1; fi
 if [ $2 -le 2 ]; then python export_mask.py --case $1 || exit 1; fi
 if [ $2 -le 3 ]; then python export_texture.py --case $1 || exit 1; fi

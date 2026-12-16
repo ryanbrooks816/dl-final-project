@@ -1,4 +1,3 @@
-import glob
 import os
 import numpy as np
 import pandas as pd
@@ -6,7 +5,18 @@ import trimesh
 from scipy.spatial import cKDTree
 
 N = 100000
-OUT = os.path.expanduser('~/dl-final-project/reconstruction/rctrans/rctrans_metrics.csv')
+OUT = 'rctrans_metrics.csv'
+CASES = [
+    'rabbit_uniform6', 'rabbit_random6', 'rabbit_elevation6',
+    'bowl_uniform6', 'bowl_random6', 'bowl_elevation6',
+    'squirrel_uniform6', 'squirrel_random6', 'squirrel_elevation6',
+    'rabbit_seed0_rayon', 'rabbit_seed0_rayoff', 'rabbit_seed1_rayon', 'rabbit_seed1_rayoff',
+    'rabbit_seed2_rayon', 'rabbit_seed2_rayoff',
+    'cat_seed0_rayon', 'cat_seed0_rayoff', 'cat_seed1_rayon', 'cat_seed1_rayoff',
+    'cat_seed3_rayon', 'cat_seed3_rayoff',
+    'hand_seed0_rayon', 'hand_seed0_rayoff', 'hand_seed1_rayon', 'hand_seed1_rayoff',
+    'hand_seed2_rayon', 'hand_seed2_rayoff',
+]
 
 
 def sample(mesh):
@@ -16,9 +26,7 @@ def sample(mesh):
 
 
 rows = []
-for log in sorted(glob.glob('logs/rc_*.log')):
-    name = os.path.basename(log)
-    case = name[len('rc_'):].rsplit('_', 1)[0]
+for case in sorted(CASES):
     path = f'exp/{case}/optim_trans/meshes/00005000.ply'
 
     if not os.path.exists(path):

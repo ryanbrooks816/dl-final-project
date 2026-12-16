@@ -1,9 +1,10 @@
 import os
+import sys
 import csv
 import shutil
 import numpy as np
 
-sel = os.path.expanduser('~/dl-final-project/experiments/next_camera/results/selections.csv')
+sel = sys.argv[1]
 for row in csv.DictReader(open(sel)):
     if row['seed'] != '0' or row['method'] not in ['uniform', 'pose_mlp']:
         continue

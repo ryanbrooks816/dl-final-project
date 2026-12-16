@@ -5,9 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
-NTR_SYN_ROOT = Path("../data/ntr/syn")
+NTR_DATA = Path("data")
 
-src = NTR_SYN_ROOT / sys.argv[1]
+src = NTR_DATA / sys.argv[1]
 k = int(sys.argv[2]) if len(sys.argv) > 2 else 10
 seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 

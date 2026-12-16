@@ -1,4 +1,3 @@
-import glob
 import os
 import numpy as np
 import pandas as pd
@@ -6,6 +5,20 @@ import trimesh
 from scipy.spatial import cKDTree
 
 N = 100000
+CASES = [
+    'cloud_uniform_seed1', 'cloud_random_seed1', 'cloud_clustered_seed1',
+    'dog_uniform_seed1', 'dog_random_seed1', 'dog_clustered_seed1',
+    'monkey_uniform_seed1', 'monkey_random_seed1', 'monkey_clustered_seed1',
+    'pig_uniform_seed1', 'pig_random_seed1', 'pig_clustered_seed1',
+    'cloud_tseed1', 'dog_tseed1', 'monkey_tseed1', 'pig_tseed1',
+    'cloud_uniform_k6', 'cloud_random_k6', 'dog_uniform_k6', 'dog_random_k6',
+    'monkey_uniform_k6', 'monkey_random_k6', 'pig_uniform_k6', 'pig_random_k6',
+    'cloud_nolan_uniform', 'cloud_nolan_pose_mlp', 'dog_nolan_uniform', 'dog_nolan_pose_mlp',
+    'monkey_nolan_uniform', 'monkey_nolan_pose_mlp', 'pig_nolan_uniform', 'pig_nolan_pose_mlp',
+    'monkey_uniform_truemask', 'monkey_elevation_truemask',
+    'monkey_random_truemask', 'monkey_clustered_truemask',
+    'monkey_uniform_k8', 'monkey_k8_plus17', 'monkey_k8_plus35',
+]
 
 
 def sample(mesh):
@@ -15,8 +28,7 @@ def sample(mesh):
 
 
 rows = []
-for log in sorted(glob.glob('logs/*_1013*.log')):
-    case = os.path.basename(log).rsplit('_', 1)[0]
+for case in sorted(CASES):
     obj = case.split('_')[0]
     path = f'exp/{case}/optim_trans/meshes/00050000.ply'
 
