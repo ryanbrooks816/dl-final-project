@@ -88,3 +88,5 @@ python score_rctrans.py        # all 27 runs -> rctrans_metrics.csv
 ## Running the notebook
 
 Sections 2 to 5 read the reconstructed meshes from `ROOT`, set in the first code cell to the NaturalTransRecon folder (`~/csci2470/NaturalTransRecon` on Oscar). The meshes are not stored in this repository, so change `ROOT` to your NaturalTransRecon folder after reproducing the runs. Sections 7 and 8 only read `results/followup_metrics.csv` and `rctrans/rctrans_metrics.csv`, so they run anywhere.
+
+`score_followups.py` and `score_rctrans.py` sample surface points with a fixed seed (`seed=0`), so rescoring the same meshes gives exactly the same numbers. The scores of the first 20 runs (sections 2 to 6 and the CSV files other than `followup_metrics.csv`) were computed before the seed was fixed, so rescoring them changes the values by about 0.1%, without changing any ranking or conclusion.

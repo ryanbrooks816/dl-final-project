@@ -22,8 +22,7 @@ CASES = [
 
 
 def sample(mesh):
-    np.random.seed(0)
-    points, faces = trimesh.sample.sample_surface(mesh, N)
+    points, faces = trimesh.sample.sample_surface(mesh, N, seed=0)
     return points
 
 
