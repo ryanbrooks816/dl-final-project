@@ -18,7 +18,7 @@ from models.RayTracer import RayTracer
 from models.utils import Logger
 
 
-SEED = 0
+SEED = int(__import__('os').environ.get('NTR_SEED', 0))
 torch.manual_seed(SEED)
 torch.cuda.manual_seed_all(SEED)
 np.random.seed(SEED)

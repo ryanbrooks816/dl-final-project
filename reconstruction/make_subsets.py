@@ -8,6 +8,9 @@ import numpy as np
 NTR_SYN_ROOT = Path("../data/ntr/syn")
 
 src = NTR_SYN_ROOT / sys.argv[1]
+k = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+
 cams = np.load(f'{src}/cameras_sphere.npz')
 n = len(os.listdir(f'{src}/image'))
 
@@ -53,22 +56,24 @@ def choose_views(strategy, k=10, seed=0):
 
 
 for s in ['uniform', 'clustered', 'random', 'elevation']:
-    views = choose_views(s)
+    views = choose_views(s, k, seed)
     # Stage the generated subset in the upstream runner's working directory.
-    dst = Path('data') / f'{src.name}_{s}'
+    k_tag = '' if k == 10 else f'_k{k}'
+    seed_tag = '' if seed == 0 else f'_seed{seed}'
+    dst = Path('data') / f'{src.name}_{s}{k_tag}{seed_tag}'
     for sub in ['image', 'mask', 'normal']:
         os.makedirs(f'{dst}/{sub}', exist_ok=True)
         files = sorted(os.listdir(f'{src}/{sub}'))
         for new, old in enumerate(views):
             ext = os.path.splitext(files[old])[1]
             shutil.copy(f'{src}/{sub}/{files[old]}', f'{dst}/{sub}/{new:03d}{ext}')
-    out = {k: cams[k] for k in cams.files if not k.split('_')[-1].isdigit()}
+    out = {key: cams[key] for key in cams.files if not key.split('_')[-1].isdigit()}
     for new, old in enumerate(views):
-        for k in cams.files:
-            name, idx = k.rsplit('_', 1)
+        for key in cams.files:
+            name, idx = key.rsplit('_', 1)
             if idx == str(old):
-                out[f'{name}_{new}'] = cams[k]
+                out[f'{name}_{new}'] = cams[key]
     np.savez(f'{dst}/cameras_sphere.npz', **out)
     shutil.copy(f'{src}/object_sphere.npz', dst)
     shutil.copy(f'{src}/gt.ply', dst)
-    print(s, views, len(out))
+    print(dst, views, len(out))
