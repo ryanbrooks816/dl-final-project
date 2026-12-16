@@ -1,0 +1,52 @@
+diff --git a/exp_runner.py b/exp_runner.py
+index 1c2581a..39b4bb3 100644
+--- a/exp_runner.py
++++ b/exp_runner.py
+@@ -16,7 +16,7 @@ from models.fields import RenderingNetwork, SDFNetwork, SingleVarianceNetwork, N
+ from models.renderer import NeuSRenderer
+ 
+ 
+-SEED = 0
++SEED = int(__import__('os').environ.get('NTR_SEED', 0))
+ torch.manual_seed(SEED)
+ torch.cuda.manual_seed_all(SEED)
+ np.random.seed(SEED)
+diff --git a/export_texture.py b/export_texture.py
+index cbfff18..38568c3 100644
+--- a/export_texture.py
++++ b/export_texture.py
+@@ -13,7 +13,7 @@ from models.fields import RenderingNetwork, SDFNetwork, SingleVarianceNetwork, N
+ from models.renderer import NeuSRenderer
+ 
+ 
+-SEED = 0
++SEED = int(__import__('os').environ.get('NTR_SEED', 0))
+ torch.manual_seed(SEED)
+ torch.cuda.manual_seed_all(SEED)
+ np.random.seed(SEED)
+diff --git a/init_shape.py b/init_shape.py
+index eddb425..c910951 100644
+--- a/init_shape.py
++++ b/init_shape.py
+@@ -17,7 +17,7 @@ from models.fields import SDFNetwork, SingleVarianceNetwork
+ from models.RayTracer import RayTracer
+ from models.utils import enlarge_bounding_box, chamfer_distance_kaolin
+ 
+-SEED = 0
++SEED = int(__import__('os').environ.get('NTR_SEED', 0))
+ torch.manual_seed(SEED)
+ torch.cuda.manual_seed_all(SEED)
+ np.random.seed(SEED)
+diff --git a/optim_transparent.py b/optim_transparent.py
+index fb4a427..4c65ce1 100644
+--- a/optim_transparent.py
++++ b/optim_transparent.py
+@@ -22,7 +22,7 @@ from models.renderer import TextureRenderer
+ from matplotlib import cm
+ 
+ 
+-SEED = 0
++SEED = int(__import__('os').environ.get('NTR_SEED', 0))
+ torch.manual_seed(SEED)
+ torch.cuda.manual_seed(SEED)
+ torch.cuda.manual_seed_all(SEED)
